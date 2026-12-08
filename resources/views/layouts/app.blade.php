@@ -29,7 +29,7 @@
                         <li><a href="{{ route('gallery') }}">@lang('Галерея')</a></li>
                         <li><a href="{{ route('about') }}">@lang('Про ЖК')</a></li>
                         <li><a href="{{ route('contact') }}">@lang('Контакти')</a></li>
-                        <li><a href="{{ route('login') }}">@lang('Обслуговування')</a></li>
+                        <li><a href="{{ route('login') }}">@lang('Сервіс')</a></li>
                         <!--<li><a href="#elements">Elements</a></li>-->
                     </ul>
                 </nav>
