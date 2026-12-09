@@ -8,8 +8,4 @@ class IndexController extends Controller
     {
         return view('welcome');
     }
-    public function login()
-    {
-        return view('auth.login');
-    }
 }

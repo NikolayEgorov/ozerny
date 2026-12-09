@@ -10,8 +10,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'is_verify'])]
 #[Hidden(['password', 'remember_token'])]
+
+/**
+ * @property string $password
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -26,7 +30,12 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'is_verify' => 'boolean',
+            'password' => 'hashed'
         ];
+    }
+    public static function getByLogin(string $login): self|null
+    {
+        return self::query()->where('email', $login)->first();
     }
 }

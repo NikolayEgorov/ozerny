@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('page-title') @lang('Головна') @stop
+
 @section('content')
     <!-- Intro -->
     <article id="intro">
