@@ -1,12 +1,15 @@
 <?php
 
-use App\Http\HouseController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HouseController;
+use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\FundraisingController;
 
 Auth::routes();
 
@@ -28,6 +31,23 @@ Route::middleware('auth')->prefix('/')->group(function () {
     Route::prefix('houses')->name('houses.')->group(function () {
         Route::get('/', [HouseController::class, 'index'])->name('index');
         Route::get('users/{id}', [HouseController::class, 'index'])->name('users');
+    });
+
+    Route::prefix('fundraising')->name('fundraising.')->group(function () {
+        Route::get('/', [FundraisingController::class, 'index'])->name('index');
+        Route::get('create', [FundraisingController::class, 'create'])->name('create');
+    });
+
+    Route::prefix('payments')->name('payments.')->group(function () {
+        Route::get('/', [PaymentController::class, 'index'])->name('index');
+        Route::get('create', [PaymentController::class, 'create'])->name('create');
+        Route::post('store', [PaymentController::class, 'store'])->name('store');
+    });
+
+    Route::prefix('claims')->name('claims.')->group(function () {
+        Route::get('/', [ClaimController::class, 'index'])->name('index');
+        Route::get('create', [ClaimController::class, 'create'])->name('create');
+        Route::post('store', [ClaimController::class, 'store'])->name('store');
     });
 
     Route::prefix('reports')->name('reports.')->group(function () {

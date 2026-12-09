@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Payment;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -23,6 +24,14 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $start = now();
+        $start->startOfMonth();
+
+        $end = now();
+        $end->endOfMonth();
+
+        return view('home', [
+            'fundraisings_sum' => Payment::fullSum($start, $end),
+        ]);
     }
 }

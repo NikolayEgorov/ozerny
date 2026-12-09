@@ -1,19 +1,19 @@
 @extends('layouts.admin')
 
 @section('content')
-    <!-- START: Dashboard Header Banner -->
-    <div class="page-header">
-        <div>
-            <h1 class="page-title">Dashboard</h1>
-            <p class="page-subtitle">An easy way to manage sales with care and precision.</p>
-        </div>
-        <button class="btn-date-picker" type="button" id="date-picker-trigger">
-            <i class="bi bi-calendar4-event"></i>
-            <span id="selected-date-range">January 12, 2026 - January 23, 2026</span>
-            <i class="bi bi-chevron-down ms-1"></i>
-        </button>
-    </div>
-    <!-- END: Dashboard Header Banner -->
+{{--    <!-- START: Dashboard Header Banner -->--}}
+{{--    <div class="page-header">--}}
+{{--        <div>--}}
+{{--            <h1 class="page-title">Dashboard</h1>--}}
+{{--            <p class="page-subtitle">An easy way to manage sales with care and precision.</p>--}}
+{{--        </div>--}}
+{{--        <button class="btn-date-picker" type="button" id="date-picker-trigger">--}}
+{{--            <i class="bi bi-calendar4-event"></i>--}}
+{{--            <span id="selected-date-range">January 12, 2026 - January 23, 2026</span>--}}
+{{--            <i class="bi bi-chevron-down ms-1"></i>--}}
+{{--        </button>--}}
+{{--    </div>--}}
+{{--    <!-- END: Dashboard Header Banner -->--}}
 
     <!-- START: Main Layout Grid (2 Columns: Dashboard + Performance Pane) -->
     <div class="row g-4">
@@ -50,25 +50,25 @@
                     <div class="card card-stat d-flex flex-column justify-content-between">
                         <div>
                             <div class="card-header">
-                                <span class="stat-label">Net Income</span>
-                                <div class="dropdown">
-                                    <button class="card-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                                            aria-label="More Options" id="btn-more-income">
-                                        <i class="bi bi-three-dots"></i>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">
-                                        <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-repeat"></i> Refresh</a></li>
-                                        <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-arrow-down"></i> Export
-                                                Report</a></li>
-                                        <li>
-                                            <hr class="dropdown-divider">
-                                        </li>
-                                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-eye-slash"></i> Hide Details</a>
-                                        </li>
-                                    </ul>
-                                </div>
+                                <span class="stat-label">@lang('Зібрано коштів')</span>
+{{--                                <div class="dropdown">--}}
+{{--                                    <button class="card-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"--}}
+{{--                                            aria-label="More Options" id="btn-more-income">--}}
+{{--                                        <i class="bi bi-three-dots"></i>--}}
+{{--                                    </button>--}}
+{{--                                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">--}}
+{{--                                        <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-repeat"></i> Refresh</a></li>--}}
+{{--                                        <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-arrow-down"></i> Export--}}
+{{--                                                Report</a></li>--}}
+{{--                                        <li>--}}
+{{--                                            <hr class="dropdown-divider">--}}
+{{--                                        </li>--}}
+{{--                                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-eye-slash"></i> Hide Details</a>--}}
+{{--                                        </li>--}}
+{{--                                    </ul>--}}
+{{--                                </div>--}}
                             </div>
-                            <div class="stat-value">$196.000</div>
+                            <div class="stat-value">{{ number_format($fundraisings_sum, 0, '.', ' ') }}</div>
                             <div class="trend-badge trend-up">
                                 <i class="bi bi-arrow-up-right"></i>
                                 <span>+35% from last month</span>
@@ -85,25 +85,25 @@
                     <div class="card card-stat d-flex flex-column justify-content-between">
                         <div>
                             <div class="card-header">
-                                <span class="stat-label">Total Return</span>
-                                <div class="dropdown">
-                                    <button class="card-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                                            aria-label="More Options" id="btn-more-return">
-                                        <i class="bi bi-three-dots"></i>
-                                    </button>
-                                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">
-                                        <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-repeat"></i> Refresh</a></li>
-                                        <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-arrow-down"></i> Export
-                                                Report</a></li>
-                                        <li>
-                                            <hr class="dropdown-divider">
-                                        </li>
-                                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-eye-slash"></i> Hide Details</a>
-                                        </li>
-                                    </ul>
-                                </div>
+                                <span class="stat-label">@lang('Виплачено коштів')</span>
+{{--                                <div class="dropdown">--}}
+{{--                                    <button class="card-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"--}}
+{{--                                            aria-label="More Options" id="btn-more-return">--}}
+{{--                                        <i class="bi bi-three-dots"></i>--}}
+{{--                                    </button>--}}
+{{--                                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">--}}
+{{--                                        <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-repeat"></i> Refresh</a></li>--}}
+{{--                                        <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-arrow-down"></i> Export--}}
+{{--                                                Report</a></li>--}}
+{{--                                        <li>--}}
+{{--                                            <hr class="dropdown-divider">--}}
+{{--                                        </li>--}}
+{{--                                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-eye-slash"></i> Hide Details</a>--}}
+{{--                                        </li>--}}
+{{--                                    </ul>--}}
+{{--                                </div>--}}
                             </div>
-                            <div class="stat-value">$32.000</div>
+                            <div class="stat-value">240 000</div>
                             <div class="trend-badge trend-down">
                                 <i class="bi bi-arrow-down-left"></i>
                                 <span>-24% from last month</span>

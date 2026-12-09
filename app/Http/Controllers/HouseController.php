@@ -1,9 +1,8 @@
 <?php
 
-namespace App\Http;
+namespace App\Http\Controllers;
 
 use App\Models\House;
-use App\Http\Controllers\Controller;
 
 class HouseController extends Controller
 {

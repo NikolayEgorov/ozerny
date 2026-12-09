@@ -29,57 +29,57 @@
             <div class="sidebar-menu-title">@lang('Списки')</div>
             <ul class="sidebar-menu-list">
                 <li class="sidebar-menu-item">
-                    <a href="{{ route('houses.index') }}" class="sidebar-menu-link" id="menu-basictables" title="@lang('Будинки')">
+                    <a href="{{ route('houses.index') }}" class="sidebar-menu-link" id="menu-houses" title="@lang('Будинки')">
                         <i class="bi bi-houses"></i>
                         <span>@lang('Будинки')</span>
                     </a>
                 </li>
                 <li class="sidebar-menu-item">
-                    <a href="{{ route('users.index') }}" class="sidebar-menu-link" id="menu-basictables" title="@lang('Мешканці')">
+                    <a href="{{ route('users.index') }}" class="sidebar-menu-link" id="menu-users" title="@lang('Мешканці')">
                         <i class="bi bi-people"></i>
                         <span>@lang('Мешканці')</span>
                     </a>
                 </li>
+            </ul>
 
-{{--                <li class="sidebar-menu-item">--}}
-{{--                    <a href="ui-forms.html" class="sidebar-menu-link" id="menu-uiforms" title="Forms and Input">--}}
-{{--                        <i class="bi bi-input-cursor-text"></i>--}}
-{{--                        <span>Forms & Input</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--                <li class="sidebar-menu-item">--}}
-{{--                    <a href="ui-buttons.html" class="sidebar-menu-link" id="menu-uibuttons" title="Buttons">--}}
-{{--                        <i class="bi bi-menu-button-wide-fill"></i>--}}
-{{--                        <span>Buttons & Alerts</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
+            <div class="sidebar-menu-title">@lang('Фінанси')</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('fundraising.index') }}" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Фінансові збори')">
+                        <i class="bi bi-piggy-bank"></i>
+                        <span>@lang('Фінансові збори')</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('payments.index') }}" class="sidebar-menu-link" id="menu-payments" title="@lang('Фінансові збори')">
+                        <i class="bi bi-cash-coin"></i>
+                        <span>@lang('Платежі')</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('claims.index') }}" class="sidebar-menu-link" id="menu-claims" title="@lang('Видатки')">
+                        <i class="bi bi-cash-coin"></i>
+                        <span>@lang('Видатки')</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-menu-title">@lang('Інженірінг')</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="javascript:void(0)" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Насосна')">
+                        <i class="bi bi-building-gear"></i>
+                        <span>@lang('Насосна')</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="javascript:void(0)" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Керування воротами')">
+                        <i class="bi bi-building-lock"></i>
+                        <span>@lang('Керування воротами')</span>
+                    </a>
+                </li>
             </ul>
         </div>
-
-{{--        <!-- Group: Pages -->--}}
-{{--        <div class="sidebar-menu-section">--}}
-{{--            <div class="sidebar-menu-title">Pages</div>--}}
-{{--            <ul class="sidebar-menu-list">--}}
-{{--                <li class="sidebar-menu-item">--}}
-{{--                    <a href="page-blank.html" class="sidebar-menu-link" id="menu-blankpage" title="Blank Page">--}}
-{{--                        <i class="bi bi-file-earmark"></i>--}}
-{{--                        <span>Blank Page</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--                <li class="sidebar-menu-item">--}}
-{{--                    <a href="page-login.html" class="sidebar-menu-link" id="menu-loginpage" title="Login Page">--}}
-{{--                        <i class="bi bi-box-arrow-in-right"></i>--}}
-{{--                        <span>Login Screen</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--                <li class="sidebar-menu-item">--}}
-{{--                    <a href="page-404.html" class="sidebar-menu-link" id="menu-404" title="404 Page">--}}
-{{--                        <i class="bi bi-slash-circle"></i>--}}
-{{--                        <span>Error 404</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-{{--            </ul>--}}
-{{--        </div>--}}
     </div>
 
     <!-- Sidebar Profile Card (Dynamic Footer) -->

@@ -1,34 +1,33 @@
 <!-- START: Top Navbar Component -->
 <header class="navbar-custom">
     <div class="navbar-left">
-{{--        <!-- Desktop sidebar toggle (visible on large screens only) -->--}}
-{{--        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"--}}
-{{--                id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">--}}
-{{--            <i class="bi bi-chevron-bar-left"></i>--}}
-{{--        </button>--}}
-{{--        <!-- Mobile sidebar toggle -->--}}
-{{--        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">--}}
-{{--            <i class="bi bi-list"></i>--}}
-{{--        </button>--}}
+        <!-- Desktop sidebar toggle (visible on large screens only) -->
+        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"
+                id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">
+            <i class="bi bi-chevron-bar-left"></i>
+        </button>
+        <!-- Mobile sidebar toggle -->
+        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">
+            <i class="bi bi-list"></i>
+        </button>
 
-{{--        <!-- Quick Actions Dropdown -->--}}
-{{--        <div class="dropdown ms-2">--}}
-{{--            <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"--}}
-{{--                    id="quick-actions-dropdown">--}}
-{{--                <i class="bi bi-plus-lg"></i>--}}
-{{--                <span>Create</span>--}}
-{{--            </button>--}}
-{{--            <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">--}}
-{{--                <li class="dropdown-header">Quick Action Shortcuts</li>--}}
-{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-plus"></i> New Invoice</a></li>--}}
-{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-person-plus"></i> New User</a></li>--}}
-{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-box-seam"></i> New Product</a></li>--}}
-{{--                <li>--}}
-{{--                    <hr class="dropdown-divider">--}}
-{{--                </li>--}}
-{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a></li>--}}
-{{--            </ul>--}}
-{{--        </div>--}}
+        <!-- Quick Actions Dropdown -->
+        <div class="dropdown ms-2">
+            <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                    id="quick-actions-dropdown">
+                <i class="bi bi-plus-lg"></i>
+                <span>@lang('Створити')</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
+                <li class="dropdown-header">@lang('Швидкі дії')</li>
+                <li><a class="dropdown-item" href="{{ route('payments.create') }}"><i class="bi bi-cash"></i> @lang('Платіж')</a></li>
+                <li><a class="dropdown-item" href="{{ route('fundraising.create') }}"><i class="bi bi-piggy-bank-fill"></i> @lang('Збір')</a></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a></li>
+            </ul>
+        </div>
     </div>
 
     <!-- Mid navbar: search pill -->
@@ -42,9 +41,9 @@
     <!-- Right actions -->
     <div class="navbar-actions">
         <!-- Fullscreen Toggle -->
-{{--        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">--}}
-{{--            <i class="bi bi-arrows-fullscreen"></i>--}}
-{{--        </button>--}}
+        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">
+            <i class="bi bi-arrows-fullscreen"></i>
+        </button>
         <div class="dropdown">
 {{--            <button class="navbar-action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"--}}
 {{--                    aria-expanded="false" id="btn-notifications" data-bs-auto-close="outside">--}}
