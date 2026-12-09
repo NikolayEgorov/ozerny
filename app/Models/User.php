@@ -14,6 +14,8 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 
 /**
+ * @property string $name
+ * @property string $email
  * @property string $password
  */
 class User extends Authenticatable
@@ -34,8 +36,22 @@ class User extends Authenticatable
             'password' => 'hashed'
         ];
     }
-    public static function getByLogin(string $login): self|null
+
+    public static function getUsernameColumn(): string
     {
-        return self::query()->where('email', $login)->first();
+        return 'email';
+    }
+    public static function getPasswordColumn(): string
+    {
+        return 'password';
+    }
+
+    public static function getById(int $id): self
+    {
+        return self::query()->find($id);
+    }
+    public static function isActive(string $login): bool
+    {
+        return self::query()->where(self::getUsernameColumn(), $login)->exists();
     }
 }
