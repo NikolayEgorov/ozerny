@@ -71,7 +71,7 @@
                             <input type="checkbox" class="custom-checkbox-input" id="rememberMe">
                             <span>@lang("Запам'ятати мене")</span>
                         </label>
-                        <a href="#" class="forgot-password-link">@lang('Забули пароль')?</a>
+                        <a href="{{ route('password.request') }}" class="forgot-password-link">@lang('Забули пароль')?</a>
                     </div>
 
                     <!-- Submit Button -->
