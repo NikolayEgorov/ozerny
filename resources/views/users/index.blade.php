@@ -1,0 +1,28 @@
+@extends('layouts.admin')
+
+@section('content')
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">@lang("Ім`я")</th>
+                <th scope="col">@lang('Будинок')</th>
+                <th scope="col">Email</th>
+                <th scope="col">@lang('Телефон')</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($items as $item)
+                <tr>
+                    <th scope="row">{{ $item->id }}</th>
+                    <td>{{ $item->name }}</td>
+                    <td>{{ $item->house->number }}</td>
+                    <td>{{ $item->email }}</td>
+                    <td>{{ $item->phone }}</td>
+                    <td><a href="{{ route('users.profile', ['id' => $item->id]) }}">@lang('Профіль')</a></td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+@endsection

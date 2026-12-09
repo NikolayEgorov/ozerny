@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\HouseController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -20,7 +21,13 @@ Route::middleware('auth')->prefix('/')->group(function () {
     Route::get('home', [HomeController::class, 'index'])->name('home');
 
     Route::prefix('users')->name('users.')->group(function () {
+        Route::get('index', [UserController::class, 'index'])->name('index');
         Route::get('profile/{id}', [UserController::class, 'profile'])->name('profile');
+    });
+
+    Route::prefix('houses')->name('houses.')->group(function () {
+        Route::get('/', [HouseController::class, 'index'])->name('index');
+        Route::get('users/{id}', [HouseController::class, 'index'])->name('users');
     });
 
     Route::prefix('reports')->name('reports.')->group(function () {

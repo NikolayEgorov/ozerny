@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -16,7 +18,10 @@ use Illuminate\Notifications\Notifiable;
 /**
  * @property string $name
  * @property string $email
+ * @property int $house_id
+ * @property string $phone
  * @property string $password
+ * @property bool $is_verify
  */
 class User extends Authenticatable
 {
@@ -37,21 +42,48 @@ class User extends Authenticatable
         ];
     }
 
+    public static function getNameColumn(): string
+    {
+        return 'name';
+    }
     public static function getUsernameColumn(): string
     {
         return 'email';
     }
+    public static function getHouseIdColumn(): string
+    {
+        return 'house_id';
+    }
+    public static function getPhoneColumn(): string
+    {
+        return 'phone';
+    }
     public static function getPasswordColumn(): string
     {
         return 'password';
+    }
+    public static function getIsVerifyColumn(): string
+    {
+        return 'is_verify';
     }
 
     public static function getById(int $id): self
     {
         return self::query()->find($id);
     }
+
+    /** @return Collection|self[] */
+    public static function active(): Collection
+    {
+        return self::query()->where(self::getIsVerifyColumn(), true)->get();
+    }
     public static function isActive(string $login): bool
     {
-        return self::query()->where(self::getUsernameColumn(), $login)->exists();
+        return self::query()->where(self::getUsernameColumn(), $login)
+            ->where(self::getIsVerifyColumn(), true)->exists();
+    }
+    public function house(): BelongsTo
+    {
+        return $this->belongsTo(House::class);
     }
 }

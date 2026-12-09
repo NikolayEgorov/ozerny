@@ -12,23 +12,27 @@
                     <a class="nav-link active" aria-current="page" href="{{ route('index') }}">@lang('Головна')</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ route('reports.index') }}">@lang('Звіт')</a>
+                    <a class="nav-link" href="{{ route('users.index') }}">@lang('Мешканці')</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('houses.index') }}">@lang('Будинки')</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ route('users.profile', [ 'id' => auth()->user()->id ]) }}">@lang('Мій профіль')</a>
                 </li>
-{{--                <li class="nav-item dropdown">--}}
-{{--                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">--}}
-{{--                        Dropdown--}}
-{{--                    </a>--}}
-{{--                    --}}
-{{--                    <ul class="dropdown-menu">--}}
-{{--                        <li><a class="dropdown-item" href="#">Action</a></li>--}}
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        @lang('Звіти')
+                    </a>
+
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ route('reports.index') }}">@lang('Головний')</a></li>
 {{--                        <li><a class="dropdown-item" href="#">Another action</a></li>--}}
 {{--                        <li><hr class="dropdown-divider"></li>--}}
 {{--                        <li><a class="dropdown-item" href="#">Something else here</a></li>--}}
-{{--                    </ul>--}}
-{{--                </li>--}}
+                    </ul>
+                </li>
             </ul>
 
             <form class="d-flex" role="search" action="{{ route('logout') }}" method="post">

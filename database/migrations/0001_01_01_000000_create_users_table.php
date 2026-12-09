@@ -14,17 +14,19 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string(Model::getNameColumn());
             $table->string(Model::getUsernameColumn())->unique();
+            $table->string(Model::getHouseIdColumn());
+            $table->string(Model::getPhoneColumn())->nullable();
             $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->boolean('is_verify')->default(false);
+            $table->string(Model::getPasswordColumn());
+            $table->boolean(Model::getIsVerifyColumn())->default(false);
             $table->rememberToken();
             $table->timestamps();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
+            $table->string(Model::getUsernameColumn())->primary();
             $table->string('token');
             $table->timestamp('created_at')->nullable();
         });
