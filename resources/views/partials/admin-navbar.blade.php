@@ -1,44 +1,126 @@
-<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="javascript:void(0)" style="cursor: auto">{{ auth()->user()->name }}</a>
+<!-- START: Top Navbar Component -->
+<header class="navbar-custom">
+    <div class="navbar-left">
+{{--        <!-- Desktop sidebar toggle (visible on large screens only) -->--}}
+{{--        <button class="btn-desktop-toggle d-none d-xl-flex align-items-center justify-content-center me-3"--}}
+{{--                id="desktop-sidebar-toggle" aria-label="Minimize Sidebar">--}}
+{{--            <i class="bi bi-chevron-bar-left"></i>--}}
+{{--        </button>--}}
+{{--        <!-- Mobile sidebar toggle -->--}}
+{{--        <button class="sidebar-toggle-btn me-2" id="sidebar-toggle" aria-label="Toggle Navigation">--}}
+{{--            <i class="bi bi-list"></i>--}}
+{{--        </button>--}}
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+{{--        <!-- Quick Actions Dropdown -->--}}
+{{--        <div class="dropdown ms-2">--}}
+{{--            <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"--}}
+{{--                    id="quick-actions-dropdown">--}}
+{{--                <i class="bi bi-plus-lg"></i>--}}
+{{--                <span>Create</span>--}}
+{{--            </button>--}}
+{{--            <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">--}}
+{{--                <li class="dropdown-header">Quick Action Shortcuts</li>--}}
+{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-plus"></i> New Invoice</a></li>--}}
+{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-person-plus"></i> New User</a></li>--}}
+{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-box-seam"></i> New Product</a></li>--}}
+{{--                <li>--}}
+{{--                    <hr class="dropdown-divider">--}}
+{{--                </li>--}}
+{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a></li>--}}
+{{--            </ul>--}}
+{{--        </div>--}}
+    </div>
 
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="{{ route('index') }}">@lang('Головна')</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('users.index') }}">@lang('Мешканці')</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('houses.index') }}">@lang('Будинки')</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="{{ route('users.profile', [ 'id' => auth()->user()->id ]) }}">@lang('Мій профіль')</a>
-                </li>
+    <!-- Mid navbar: search pill -->
+    <div class="navbar-search-wrapper">
+{{--        <input type="text" class="navbar-search-input" placeholder="Search anything in Spark..." id="main-search">--}}
+{{--        <button class="navbar-search-btn" aria-label="Search">--}}
+{{--            <i class="bi bi-search"></i>--}}
+{{--        </button>--}}
+    </div>
 
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        @lang('Звіти')
-                    </a>
+    <!-- Right actions -->
+    <div class="navbar-actions">
+        <!-- Fullscreen Toggle -->
+{{--        <button class="navbar-action-btn me-1" aria-label="Toggle Fullscreen" id="btn-fullscreen">--}}
+{{--            <i class="bi bi-arrows-fullscreen"></i>--}}
+{{--        </button>--}}
+        <div class="dropdown">
+{{--            <button class="navbar-action-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"--}}
+{{--                    aria-expanded="false" id="btn-notifications" data-bs-auto-close="outside">--}}
+{{--                <i class="bi bi-bell"></i>--}}
+{{--                <span class="navbar-action-badge"></span>--}}
+{{--            </button>--}}
+{{--            <div class="dropdown-menu dropdown-menu-end dropdown-menu-notification p-0"--}}
+{{--                 aria-labelledby="btn-notifications">--}}
+{{--                <div class="notification-header">--}}
+{{--                    <h6 class="notification-title">Notifications</h6>--}}
+{{--                    <button class="btn-clear-all" type="button">Mark all read</button>--}}
+{{--                </div>--}}
+{{--                <div class="notification-list">--}}
+{{--                    <!-- Sale Notification -->--}}
+{{--                    <a href="#" class="notification-item">--}}
+{{--                        <div class="notification-icon bg-success text-white">--}}
+{{--                            <i class="bi bi-wallet2"></i>--}}
+{{--                        </div>--}}
+{{--                        <div class="notification-content">--}}
+{{--                            <p class="notification-text">New sale received: <strong>$150.00</strong></p>--}}
+{{--                            <span class="notification-time">2 mins ago</span>--}}
+{{--                        </div>--}}
+{{--                        <span class="notification-unread-dot"></span>--}}
+{{--                    </a>--}}
+{{--                    <!-- User Registration Notification -->--}}
+{{--                    <a href="#" class="notification-item">--}}
+{{--                        <div class="notification-icon bg-primary text-white">--}}
+{{--                            <i class="bi bi-person-plus-fill"></i>--}}
+{{--                        </div>--}}
+{{--                        <div class="notification-content">--}}
+{{--                            <p class="notification-text">New user registered: <strong>John Doe</strong></p>--}}
+{{--                            <span class="notification-time">1 hour ago</span>--}}
+{{--                        </div>--}}
+{{--                        <span class="notification-unread-dot"></span>--}}
+{{--                    </a>--}}
+{{--                    <!-- Low Stock Notification -->--}}
+{{--                    <a href="#" class="notification-item">--}}
+{{--                        <div class="notification-icon bg-warning text-dark">--}}
+{{--                            <i class="bi bi-box-seam-fill"></i>--}}
+{{--                        </div>--}}
+{{--                        <div class="notification-content">--}}
+{{--                            <p class="notification-text">Stock running low: <strong>Hoodie</strong></p>--}}
+{{--                            <span class="notification-time">3 hours ago</span>--}}
+{{--                        </div>--}}
+{{--                    </a>--}}
+{{--                </div>--}}
+{{--                <a href="#" class="notification-footer">View All Notifications</a>--}}
+{{--            </div>--}}
+        </div>
 
-                    <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="{{ route('reports.index') }}">@lang('Головний')</a></li>
-{{--                        <li><a class="dropdown-item" href="#">Another action</a></li>--}}
-{{--                        <li><hr class="dropdown-divider"></li>--}}
-{{--                        <li><a class="dropdown-item" href="#">Something else here</a></li>--}}
-                    </ul>
+        <!-- Profile Dropdown -->
+        <div class="dropdown ms-2">
+            <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                    aria-expanded="false" id="profile-dropdown">
+                <img src="{{ asset('assets/admin/images/avatar.png') }}" alt="Profile Image" class="navbar-profile-img">
+                <span class="navbar-profile-name d-none d-md-inline">{{ auth()->user()->name }}</span>
+                <i class="bi bi-chevron-down navbar-profile-caret"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
+                <li class="dropdown-header">Welcome !</li>
+                <li><a class="dropdown-item" href="{{ route('users.profile', ['id' => auth()->user()->id]) }}"><i class="bi bi-person"></i> @lang('Мій профіль')</a></li>
+{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>--}}
+{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-lock"></i> Lock Screen</a></li>--}}
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+                <li>
+                    <form action="{{ route('logout') }}" method="post">
+                        @csrf
+                        <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="this.closest('form').submit()">
+                            <i class="bi bi-box-arrow-right"></i> @lang('Вийти')
+                        </a>
+                    </form>
                 </li>
             </ul>
-
-            <form class="d-flex" role="search" action="{{ route('logout') }}" method="post">
-                @csrf
-                <button class="btn btn-outline-secondary" type="submit">@lang('Вийти')</button>
-            </form>
         </div>
     </div>
-</nav>
+</header>
+<!-- END: Top Navbar Component -->

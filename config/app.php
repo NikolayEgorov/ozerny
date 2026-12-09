@@ -84,6 +84,10 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
+    'admin' => [
+        'email' => 'egorovWebServices@gmail.com'
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Encryption Key

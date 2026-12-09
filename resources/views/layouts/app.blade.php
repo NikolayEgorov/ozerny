@@ -6,6 +6,8 @@
         <title>@lang('Озерний Рай') | @yield('page-title')</title>
 
         @section('layout-styles')
+            <link rel="icon" type="image/png" href="{{ asset('images/favicon.ico') }}">
+
             <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}" />
             <noscript><link rel="stylesheet" href="{{ asset('assets/css/noscript.css') }}" /></noscript>
         @show
