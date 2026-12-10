@@ -21,11 +21,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property int $id
  * @property string $name
  * @property string $surname
+ * @property string $middle_name
  * @property string $email
  * @property int $house_id
  * @property string $phone
  * @property string $password
  * @property bool $is_verify
+ *
+ * @property string $full_name
  *
  * @property House $house
  * @property Collection|Role[] $roles
@@ -59,6 +62,10 @@ class User extends Authenticatable
     {
         return 'surname';
     }
+    public static function getMiddleNameColumn(): string
+    {
+        return 'middle_name';
+    }
     public static function getUsernameColumn(): string
     {
         return 'email';
@@ -81,6 +88,13 @@ class User extends Authenticatable
     }
 
     /******************** Mutators *******************/
+    public function getFullNameAttribute(): string
+    {
+        $name = $this->surname . ' ' . $this->name;
+        if($this->middle_name) $name .= ' ' . $this->middle_name;
+
+        return $name;
+    }
     public function getPermissionsAttribute(): Collection
     {
         return $this->permissions()->get();

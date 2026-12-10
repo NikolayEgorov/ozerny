@@ -6,6 +6,7 @@ use App\Models\Claim;
 use App\Models\Payment;
 use App\Models\Balance;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class HomeController extends Controller
 {

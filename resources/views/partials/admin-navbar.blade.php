@@ -11,8 +11,7 @@
             <i class="bi bi-list"></i>
         </button>
 
-{{--        TODO add roles--}}
-        @if(in_array(auth()->user()->id, [1,2]))
+        @if(appAuth()->user()->can(\App\Enums\PermissionsEnum::FINANCES))
             <!-- Quick Actions Dropdown -->
             <div class="dropdown ms-2">
                 <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
@@ -102,7 +101,7 @@
             <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
                     aria-expanded="false" id="profile-dropdown">
                 <img src="{{ asset('assets/admin/images/avatar.png') }}" alt="Profile Image" class="navbar-profile-img">
-                <span class="navbar-profile-name d-none d-md-inline">{{ auth()->user()->name }}</span>
+                <span class="navbar-profile-name d-none d-md-inline">{{ appAuth()->user()->full_name }}</span>
                 <i class="bi bi-chevron-down navbar-profile-caret"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
