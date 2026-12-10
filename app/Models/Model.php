@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+/**
+ * @property int $id
+ */
 abstract class Model extends \Illuminate\Database\Eloquent\Model
 {
     public function __construct(array $attributes = [])

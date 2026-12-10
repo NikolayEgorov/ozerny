@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -16,6 +17,7 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 
 /**
+ * @property int $id
  * @property string $name
  * @property string $surname
  * @property string $email
@@ -92,5 +94,18 @@ class User extends Authenticatable
     public function house(): BelongsTo
     {
         return $this->belongsTo(House::class);
+    }
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(Role::class);
+    }
+    public function can($abilities = '', $arguments = []): bool
+    {
+        if($this->roles()->where(Role::getNameColumn(), 'admin')->exists()) {
+            return true;
+        }
+
+        if(! $abilities) return false;
+        return false;
     }
 }

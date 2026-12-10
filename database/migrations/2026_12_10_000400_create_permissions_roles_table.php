@@ -1,7 +1,7 @@
 <?php
 
 use App\Services\Migration;
-use App\Models\Claim as Model;
+use App\Models\Permission as Model;
 use Illuminate\Database\Schema\Blueprint;
 
 return new class extends Migration
@@ -10,7 +10,7 @@ return new class extends Migration
 
     protected function getTable(): string
     {
-        return 'permissions_roles';
+        return 'permission_role';
     }
 
     protected function migrationUp(Blueprint $table): void
