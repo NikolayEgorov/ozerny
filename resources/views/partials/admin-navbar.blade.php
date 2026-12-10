@@ -11,23 +11,26 @@
             <i class="bi bi-list"></i>
         </button>
 
-        <!-- Quick Actions Dropdown -->
-        <div class="dropdown ms-2">
-            <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
-                    id="quick-actions-dropdown">
-                <i class="bi bi-plus-lg"></i>
-                <span>@lang('Створити')</span>
-            </button>
-            <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
-                <li class="dropdown-header">@lang('Швидкі дії')</li>
-                <li><a class="dropdown-item" href="{{ route('payments.create') }}"><i class="bi bi-cash"></i> @lang('Платіж')</a></li>
-                <li><a class="dropdown-item" href="{{ route('fundraising.create') }}"><i class="bi bi-piggy-bank-fill"></i> @lang('Збір')</a></li>
-                <li>
-                    <hr class="dropdown-divider">
-                </li>
-                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a></li>
-            </ul>
-        </div>
+{{--        TODO add roles--}}
+        @if(in_array(auth()->user()->id, [1,2]))
+            <!-- Quick Actions Dropdown -->
+            <div class="dropdown ms-2">
+                <button class="btn-quick-action dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                        id="quick-actions-dropdown">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>@lang('Створити')</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-quick-action" aria-labelledby="quick-actions-dropdown">
+                    <li class="dropdown-header">@lang('Швидкі дії')</li>
+                    <li><a class="dropdown-item" href="{{ route('payments.create') }}"><i class="bi bi-cash"></i> @lang('Платіж')</a></li>
+                    <li><a class="dropdown-item" href="{{ route('fundraising.create') }}"><i class="bi bi-piggy-bank-fill"></i> @lang('Збір')</a></li>
+                    <li>
+                        <hr class="dropdown-divider">
+                    </li>
+                    <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> System Settings</a></li>
+                </ul>
+            </div>
+        @endif
     </div>
 
     <!-- Mid navbar: search pill -->

@@ -17,11 +17,14 @@ use Illuminate\Notifications\Notifiable;
 
 /**
  * @property string $name
+ * @property string $surname
  * @property string $email
  * @property int $house_id
  * @property string $phone
  * @property string $password
  * @property bool $is_verify
+ *
+ * @property House $house
  */
 class User extends Authenticatable
 {
@@ -45,6 +48,10 @@ class User extends Authenticatable
     public static function getNameColumn(): string
     {
         return 'name';
+    }
+    public static function getSurnameColumn(): string
+    {
+        return 'surname';
     }
     public static function getUsernameColumn(): string
     {

@@ -10,4 +10,8 @@ class HouseController extends Controller
     {
         return view('houses.index', ['items' => House::all()]);
     }
+    public function hosts($id)
+    {
+        return view('houses.hosts', ['items' => House::getById($id)->hosts]);
+    }
 }

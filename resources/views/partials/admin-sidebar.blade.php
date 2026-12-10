@@ -26,6 +26,22 @@
 
         <!-- Group: Components -->
         <div class="sidebar-menu-section">
+            <div class="sidebar-menu-title">@lang('Адміністрування')</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('roles.index') }}" class="sidebar-menu-link" id="menu-houses" title="@lang('Ролі')">
+                        <i class="bi bi-houses"></i>
+                        <span>@lang('Ролі')</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('roles.add') }}" class="sidebar-menu-link" id="menu-users" title="@lang('Зміна ролей')">
+                        <i class="bi bi-people"></i>
+                        <span>@lang('Зміна ролей')</span>
+                    </a>
+                </li>
+            </ul>
+
             <div class="sidebar-menu-title">@lang('Списки')</div>
             <ul class="sidebar-menu-list">
                 <li class="sidebar-menu-item">

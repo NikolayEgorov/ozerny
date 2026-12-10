@@ -16,7 +16,7 @@
                     <th scope="row">{{ $item->id }}</th>
                     <td>{{ $item->number }}</td>
                     <td>{{ $item->group->name }}</td>
-                    <td><a href="{{ route('houses.users', ['id' => $item->id]) }}">@lang('Переглянути')</a></td>
+                    <td><a href="{{ route('houses.hosts', ['id' => $item->id]) }}">@lang('Переглянути')</a></td>
                 </tr>
             @endforeach
         </tbody>

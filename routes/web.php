@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HouseController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\ReportsController;
@@ -30,7 +31,7 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
     Route::prefix('houses')->name('houses.')->group(function () {
         Route::get('/', [HouseController::class, 'index'])->name('index');
-        Route::get('users/{id}', [HouseController::class, 'index'])->name('users');
+        Route::get('hosts/{id}', [HouseController::class, 'hosts'])->name('hosts');
     });
 
     Route::prefix('fundraising')->name('fundraising.')->group(function () {
@@ -48,6 +49,11 @@ Route::middleware('auth')->prefix('/')->group(function () {
         Route::get('/', [ClaimController::class, 'index'])->name('index');
         Route::get('create', [ClaimController::class, 'create'])->name('create');
         Route::post('store', [ClaimController::class, 'store'])->name('store');
+    });
+
+    Route::prefix('roles')->name('roles.')->group(function () {
+        Route::get('/', [RoleController::class, 'index'])->name('index');
+        Route::get('add', [RoleController::class, 'add'])->name('add');
     });
 
     Route::prefix('reports')->name('reports.')->group(function () {
