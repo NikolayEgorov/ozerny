@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Http\Request;
+use App\Http\Handlers\Users\Update;
 
 class UserController extends Controller
 {
@@ -19,5 +21,10 @@ class UserController extends Controller
         }
 
         return view('users.profile', ['item' => User::getById($id)]);
+    }
+    public function update(Request $request)
+    {
+        $this->setResponse((new Update($request))->getResponse());
+        return redirect()->route('users.profile', ['id' => appAuth()->user()->id]);
     }
 }

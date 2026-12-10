@@ -2,14 +2,24 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Role;
+
 class RoleController extends Controller
 {
     public function index()
     {
-        abort(403, __('Недостатньо прав'));
+        if(! appAuth()->user()->can()) {
+            abort(403, __('Недостатньо прав'));
+        }
+
+        return view('roles.index', [
+            'items' => Role::all()
+        ]);
     }
-    public function add()
+    public function create()
     {
-        abort(403, __('Недостатньо прав'));
+        if(! appAuth()->user()->can()) {
+            abort(403, __('Недостатньо прав'));
+        }
     }
 }

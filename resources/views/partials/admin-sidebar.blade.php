@@ -31,14 +31,14 @@
                 <ul class="sidebar-menu-list">
                     <li class="sidebar-menu-item">
                         <a href="{{ route('roles.index') }}" class="sidebar-menu-link" id="menu-houses" title="@lang('Ролі')">
-                            <i class="bi bi-houses"></i>
+                            <i class="bi bi-shield-check"></i>
                             <span>@lang('Ролі')</span>
                         </a>
                     </li>
                     <li class="sidebar-menu-item">
-                        <a href="{{ route('roles.add') }}" class="sidebar-menu-link" id="menu-users" title="@lang('Зміна ролей')">
-                            <i class="bi bi-people"></i>
-                            <span>@lang('Зміна ролей')</span>
+                        <a href="{{ route('permissions.index') }}" class="sidebar-menu-link" id="menu-users" title="@lang('Права доступу')">
+                            <i class="bi bi-unlock-fill"></i>
+                            <span>@lang('Права доступу')</span>
                         </a>
                     </li>
                 </ul>

@@ -27,6 +27,7 @@ Route::middleware('auth')->prefix('/')->group(function () {
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('index', [UserController::class, 'index'])->name('index');
         Route::get('profile/{id}', [UserController::class, 'profile'])->name('profile');
+        Route::post('update', [UserController::class, 'update'])->name('update');
     });
 
     Route::prefix('houses')->name('houses.')->group(function () {
@@ -53,7 +54,12 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
     Route::prefix('roles')->name('roles.')->group(function () {
         Route::get('/', [RoleController::class, 'index'])->name('index');
-        Route::get('add', [RoleController::class, 'add'])->name('add');
+        Route::get('create', [RoleController::class, 'create'])->name('create');
+    });
+
+    Route::prefix('permissions')->name('permissions.')->group(function () {
+        Route::get('/', [RoleController::class, 'index'])->name('index');
+        Route::get('create', [RoleController::class, 'create'])->name('create');
     });
 
     Route::prefix('reports')->name('reports.')->group(function () {

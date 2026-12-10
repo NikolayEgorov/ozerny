@@ -10,7 +10,7 @@
                 <th scope="col">@lang('По-батькові')</th>
                 <th scope="col">@lang('Будинок')</th>
                 <th scope="col">@lang('Телефон')</th>
-                <th></th>
+                <th style="text-align: center">@lang('Дії')</th>
             </tr>
         </thead>
         <tbody>
@@ -22,7 +22,17 @@
                     <td>{{ $item->middle_name }}</td>
                     <td>{{ $item->house->number }}</td>
                     <td>{{ $item->phone }}</td>
-                    <td><a class="btn btn-link" href="{{ route('users.profile', ['id' => $item->id]) }}">@lang('Профіль')</a></td>
+                    <td style="text-align: center">
+                        <a href="{{ route('users.profile', ['id' => $item->id]) }}" class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Профіль')">
+                            <i class="bi bi-person-fill-gear"></i>
+                        </a>
+
+                        @if(appAuth()->user()->can())
+                            <a class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Зміна ролі')">
+                                <i class="bi bi-shield-fill-check"></i>
+                            </a>
+                        @endif
+                    </td>
                 </tr>
             @endforeach
         </tbody>
