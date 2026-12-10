@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use App\Enums\RolesEnum;
 use Database\Factories\UserFactory;
-use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\Hidden;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable(['name', 'email', 'password', 'is_verify'])]
 #[Hidden(['password', 'remember_token'])]
@@ -27,6 +28,8 @@ use Illuminate\Notifications\Notifiable;
  * @property bool $is_verify
  *
  * @property House $house
+ * @property Collection|Role[] $roles
+ * @property Collection|Permission[] $permissions
  */
 class User extends Authenticatable
 {
@@ -47,6 +50,7 @@ class User extends Authenticatable
         ];
     }
 
+    /**************** Columns *********************/
     public static function getNameColumn(): string
     {
         return 'name';
@@ -76,6 +80,13 @@ class User extends Authenticatable
         return 'is_verify';
     }
 
+    /******************** Mutators *******************/
+    public function getPermissionsAttribute(): Collection
+    {
+        return $this->permissions()->get();
+    }
+    /*************************************************/
+
     public static function getById(int $id): self
     {
         return self::query()->find($id);
@@ -99,13 +110,23 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Role::class);
     }
+    public function permissions(): Builder
+    {
+        return Permission::query()->select(Permission::getTableName() . '.*')
+            ->join('permission_role', Permission::getTableName() . '.id', '=', 'permission_role.permission_id')
+            ->join(Role::getTableName(),  'roles.id', '=', 'permission_role.role_id')
+            ->join('role_user',  'role_user.role_id', '=', 'roles.id')
+            ->where('role_user.user_id', $this->id);
+    }
     public function can($abilities = '', $arguments = []): bool
     {
-        if($this->roles()->where(Role::getNameColumn(), 'admin')->exists()) {
+        if($this->roles()->where(Role::getNameColumn(), RolesEnum::ADMIN)->exists()) {
             return true;
         }
 
         if(! $abilities) return false;
-        return false;
+
+        if(! is_array($abilities)) $abilities = [$abilities];
+        return $this->permissions()->whereIn(Permission::getTitleColumn(), $abilities)->exists();
     }
 }
