@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Generator;
+use Illuminate\Http\Request;
 
 class GeneratorController extends Controller
 {
@@ -15,5 +16,9 @@ class GeneratorController extends Controller
     public function create()
     {
         return view('ingeniring.pump-house.generator-create');
+    }
+    public function store(Request $request)
+    {
+        dd($request->all());
     }
 }
