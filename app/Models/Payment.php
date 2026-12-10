@@ -58,7 +58,13 @@ class Payment extends Model
         $self->house_id = $house_id;
         $self->fundraising_id = $fundraising_id;
 
-        return $self->save() ? $self : null;
+        $status = $self->save();
+        if(! $status) return null;
+
+        $status = Fundraising::getById($self->fundraising_id)->updateSum($self->sum);
+        if(! $status) return null;
+
+        return Balance::calculate($self->sum) ? $self : null;
     }
     public static function fullSum(CarbonInterface $dateStart, CarbonInterface $dateEnd): int
     {

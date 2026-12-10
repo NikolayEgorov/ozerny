@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Claim;
 use App\Models\Payment;
+use App\Models\Balance;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -32,6 +34,8 @@ class HomeController extends Controller
 
         return view('home', [
             'fundraisings_sum' => Payment::fullSum($start, $end),
+            'claims_sum' => Claim::fullSum($start, $end),
+            'balance' => Balance::current()
         ]);
     }
 }

@@ -10,9 +10,10 @@ return new class extends Migration
 
     protected function migrationUp(Blueprint $table): void
     {
-        $table->unsignedTinyInteger('sum');
+        $table->unsignedTinyInteger(Model::getSumColumn());
         $table->string('title');
         $table->text('description')->nullable();
         $table->unsignedBigInteger('fundraising_id')->nullable();
+        $table->date(Model::getDateColumn());
     }
 };

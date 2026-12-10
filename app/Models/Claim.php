@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property int $sum
+ * @property string $title
+ * @property string $description
+ * @property int $fundraising_id
  * @property Carbon $date
  */
 class Claim extends Model
@@ -16,6 +21,10 @@ class Claim extends Model
     }
 
     /*************** Columns ************************/
+    public static function getSumColumn(): string
+    {
+        return 'sum';
+    }
     public static function getDateColumn(): string
     {
         return 'date';
@@ -30,5 +39,22 @@ class Claim extends Model
     public function fundraising(): BelongsTo
     {
         return $this->belongsTo(Fundraising::class);
+    }
+    public static function fullSum(CarbonInterface $dateStart, CarbonInterface $dateEnd): int
+    {
+        return self::query()->whereBetween(self::UPDATED_AT, [$dateStart, $dateEnd])->sum(self::getSumColumn());
+    }
+    public static function pay(int $sum, string $title, int $fundraising_id = 0): bool
+    {
+        $self = new self;
+        $self->sum = $sum;
+        $self->title = $title;
+
+        if($fundraising_id) $self->fundraising_id = $fundraising_id;
+
+        $status = $self->save();
+        if(!$status) return false;
+
+        return Balance::calculate($sum);
     }
 }

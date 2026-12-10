@@ -22,30 +22,29 @@
         <div class="col-12">
             <div class="row g-4">
                 <!-- Stat Card 1: Green Alert Banner -->
-                <div class="col-md-4">
-                    <div class="card alert-green-card">
-                        <div class="position-relative z-index-2">
-                            <span class="alert-green-badge">Update</span>
-                            <div class="alert-green-date">Feb 14th 2026</div>
-                            <div class="alert-green-text">Sales revenue increased 40% in 1 week</div>
-                        </div>
-                        <a href="#" class="alert-green-link z-index-2" id="alert-link-statistics">
-                            <span>See Statistics</span>
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
+{{--                <div class="col-md-4">--}}
+{{--                    <div class="card alert-green-card">--}}
+{{--                        <div class="position-relative z-index-2">--}}
+{{--                            <span class="alert-green-badge">Update</span>--}}
+{{--                            <div class="alert-green-date">Feb 14th 2026</div>--}}
+{{--                            <div class="alert-green-text">Sales revenue increased 40% in 1 week</div>--}}
+{{--                        </div>--}}
+{{--                        <a href="#" class="alert-green-link z-index-2" id="alert-link-statistics">--}}
+{{--                            <span>See Statistics</span>--}}
+{{--                            <i class="bi bi-arrow-right"></i>--}}
+{{--                        </a>--}}
 
-                        <!-- Inline SVG geometric decoration (Lime green 6-pointed star/asterisk with rounded caps) -->
-                        <svg class="alert-green-bg-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <g transform="translate(50,50)">
-                                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />
-                                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />
-                                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />
-                            </g>
-                        </svg>
-                    </div>
-                </div>
+{{--                        <!-- Inline SVG geometric decoration (Lime green 6-pointed star/asterisk with rounded caps) -->--}}
+{{--                        <svg class="alert-green-bg-shape" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">--}}
+{{--                            <g transform="translate(50,50)">--}}
+{{--                                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" />--}}
+{{--                                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(60)" />--}}
+{{--                                <rect x="-6" y="-45" width="12" height="90" rx="6" ry="6" fill="#B4F105" transform="rotate(120)" />--}}
+{{--                            </g>--}}
+{{--                        </svg>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
 
-                <!-- Stat Card 2: Net Income -->
                 <div class="col-md-4">
                     <div class="card card-stat d-flex flex-column justify-content-between">
                         <div>
@@ -80,7 +79,6 @@
                     </div>
                 </div>
 
-                <!-- Stat Card 3: Total Return -->
                 <div class="col-md-4">
                     <div class="card card-stat d-flex flex-column justify-content-between">
                         <div>
@@ -103,7 +101,41 @@
 {{--                                    </ul>--}}
 {{--                                </div>--}}
                             </div>
-                            <div class="stat-value">240 000</div>
+                            <div class="stat-value">{{ number_format($claims_sum, 0, '.', ' ') }}</div>
+                            <div class="trend-badge trend-down">
+                                <i class="bi bi-arrow-down-left"></i>
+                                <span>-24% from last month</span>
+                            </div>
+                        </div>
+                        <div class="sparkline-container sparkline-card-footer">
+                            <div id="return-sparkline"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card card-stat d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="card-header">
+                                <span class="stat-label">@lang('Залишок коштів')</span>
+{{--                                <div class="dropdown">--}}
+{{--                                    <button class="card-more-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false"--}}
+{{--                                            aria-label="More Options" id="btn-more-return">--}}
+{{--                                        <i class="bi bi-three-dots"></i>--}}
+{{--                                    </button>--}}
+{{--                                    <ul class="dropdown-menu dropdown-menu-end dropdown-menu-custom">--}}
+{{--                                        <li><a class="dropdown-item" href="#"><i class="bi bi-arrow-repeat"></i> Refresh</a></li>--}}
+{{--                                        <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-arrow-down"></i> Export--}}
+{{--                                                Report</a></li>--}}
+{{--                                        <li>--}}
+{{--                                            <hr class="dropdown-divider">--}}
+{{--                                        </li>--}}
+{{--                                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-eye-slash"></i> Hide Details</a>--}}
+{{--                                        </li>--}}
+{{--                                    </ul>--}}
+{{--                                </div>--}}
+                            </div>
+                            <div class="stat-value">{{ number_format($balance, 0, '.', ' ') }}</div>
                             <div class="trend-badge trend-down">
                                 <i class="bi bi-arrow-down-left"></i>
                                 <span>-24% from last month</span>
