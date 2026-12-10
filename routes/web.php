@@ -10,6 +10,7 @@ use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\IndexController;
 use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\GeneratorController;
 use App\Http\Controllers\FundraisingController;
 
 Auth::routes();
@@ -60,6 +61,12 @@ Route::middleware('auth')->prefix('/')->group(function () {
     Route::prefix('permissions')->name('permissions.')->group(function () {
         Route::get('/', [RoleController::class, 'index'])->name('index');
         Route::get('create', [RoleController::class, 'create'])->name('create');
+    });
+
+    Route::prefix('ingeniring')->name('ingeniring.')->group(function () {
+        Route::prefix('pump-house')->name('pump-house.')->group(function () {
+            Route::get('/', [GeneratorController::class, 'index'])->name('index');
+        });
     });
 
     Route::prefix('reports')->name('reports.')->group(function () {

@@ -20,7 +20,7 @@
                 <div class="col-lg-4">
                     <div class="mb-3">
                         <label for="{{ \App\Models\User::getPhoneColumn() }}" class="form-label">@lang('Телефон')</label>
-                        <input type="text" class="form-control form-control-lg" id="{{ \App\Models\User::getPhoneColumn() }}" value="{{ $item->phone }}">
+                        <input type="text" class="form-control form-control-lg" id="{{ \App\Models\User::getPhoneColumn() }}" name="{{ \App\Models\User::getPhoneColumn() }}" value="{{ $item->phone }}">
                     </div>
                 </div>
             </div>

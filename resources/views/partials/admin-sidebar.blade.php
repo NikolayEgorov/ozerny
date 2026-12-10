@@ -87,7 +87,7 @@
             <div class="sidebar-menu-title">@lang('Інженірінг')</div>
             <ul class="sidebar-menu-list">
                 <li class="sidebar-menu-item">
-                    <a href="javascript:void(0)" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Насосна')">
+                    <a href="{{ route('ingeniring.pump-house.index') }}" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Насосна')">
                         <i class="bi bi-building-gear"></i>
                         <span>@lang('Насосна')</span>
                     </a>
