@@ -9,7 +9,11 @@ class GeneratorController extends Controller
     public function index()
     {
         return view('ingeniring.pump-house.generator', [
-            'items' => Generator::all()
+            'items' => Generator::query()->orderByDesc(Generator::getPrimaryKey())->paginate(25)
         ]);
+    }
+    public function create()
+    {
+        return view('ingeniring.pump-house.generator-create');
     }
 }

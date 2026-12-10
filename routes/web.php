@@ -66,6 +66,7 @@ Route::middleware('auth')->prefix('/')->group(function () {
     Route::prefix('ingeniring')->name('ingeniring.')->group(function () {
         Route::prefix('pump-house')->name('pump-house.')->group(function () {
             Route::get('/', [GeneratorController::class, 'index'])->name('index');
+            Route::get('create', [GeneratorController::class, 'create'])->name('generator-add');
         });
     });
 
