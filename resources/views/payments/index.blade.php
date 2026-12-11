@@ -19,29 +19,30 @@
         <!-- Header Controls -->
         <div class="table-header-control">
             <!-- Search bar -->
-{{--            <div class="table-search-box">--}}
-{{--                <i class="bi bi-search table-search-icon"></i>--}}
-{{--                <input type="text" class="table-search-input" placeholder="Search orders or products...">--}}
-{{--            </div>--}}
+            <div class="table-search-box">
+                <i class="bi bi-search table-search-icon"></i>
+                <input type="text" class="table-search-input" placeholder="Search orders or products...">
+            </div>
 
             <!-- Action buttons / Filter options -->
-{{--            <div class="table-filter-group">--}}
-{{--                <div class="dropdown">--}}
-{{--                    <button class="btn-table-action dropdown-toggle" type="button" id="dropdownFilterStatus"--}}
-{{--                            data-bs-toggle="dropdown" aria-expanded="false">--}}
-{{--                        <i class="bi bi-funnel"></i> Status Filter--}}
-{{--                    </button>--}}
-{{--                    <ul class="dropdown-menu" aria-labelledby="dropdownFilterStatus">--}}
-{{--                        <li><a class="dropdown-item" href="#">All Statuses</a></li>--}}
-{{--                        <li><a class="dropdown-item" href="#">Paid / Success</a></li>--}}
-{{--                        <li><a class="dropdown-item" href="#">Processing</a></li>--}}
-{{--                        <li><a class="dropdown-item" href="#">Cancelled / Failed</a></li>--}}
-{{--                    </ul>--}}
-{{--                </div>--}}
+            <div class="table-filter-group">
+                <div class="dropdown">
+                    <button class="btn-table-action dropdown-toggle" type="button" id="dropdownFilterStatus"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-funnel"></i> @lang('Збір')
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="dropdownFilterStatus">
+                        <li><a class="dropdown-item" href="{{ route('payments.index') }}">@lang('Всі')</a></li>
+
+                        @foreach($fundraisings ?? [] as $fundraising)
+                            <li><a class="dropdown-item" href="{{ route('payments.index', ['fundraising_id' => $fundraising->id]) }}">{{ $fundraising->title }}</a></li>
+                        @endforeach
+                    </ul>
+                </div>
 {{--                <button class="btn-table-action" type="button">--}}
 {{--                    <i class="bi bi-file-earmark-arrow-down"></i> Export--}}
 {{--                </button>--}}
-{{--            </div>--}}
+            </div>
         </div>
 
         <!-- Responsive Table Wrapper -->

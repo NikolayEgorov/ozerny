@@ -50,6 +50,7 @@
                     <tr>
                         <th>#</th>
                         <th>@lang('Назва')</th>
+                        <th>@lang('Примітки')</th>
                         <th>@lang('Мета')</th>
                         <th>@lang('Поточна сума')</th>
                         <th>@lang('Статус')</th>
@@ -62,6 +63,7 @@
                         <tr>
                             <td class="table-order-id">{{ $item->id }}</td>
                             <td class="table-product-name">{{ $item->title }}</td>
+                            <td class="table-product-name">{{ $item->description }}</td>
                             <td>{{ $item->sum }}</td>
                             <td>{{ $item->current_sum }}</td>
                             <td><span class="badge-table {{ $item->status ? 'success' : 'pending' }}">{{ $item->status ? __('Завершений') : __('В процесі') }}</span></td>

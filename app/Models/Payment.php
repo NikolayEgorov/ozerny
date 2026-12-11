@@ -68,6 +68,6 @@ class Payment extends Model
     }
     public static function fullSum(CarbonInterface $dateStart, CarbonInterface $dateEnd): int
     {
-        return self::query()->whereBetween(self::UPDATED_AT, [$dateStart, $dateEnd])->sum(self::getSumColumn());
+        return self::query()->whereBetween(self::UPDATED_AT, [$dateStart->toDateString(), $dateEnd->toDateString()])->sum(self::getSumColumn());
     }
 }

@@ -43,6 +43,7 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
     Route::prefix('payments')->name('payments.')->group(function () {
         Route::get('/', [PaymentController::class, 'index'])->name('index');
+        Route::get('my', [PaymentController::class, 'my'])->name('my');
         Route::get('create', [PaymentController::class, 'create'])->name('create');
         Route::post('store', [PaymentController::class, 'store'])->name('store');
     });

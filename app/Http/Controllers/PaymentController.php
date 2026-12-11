@@ -2,25 +2,41 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\PermissionsEnum;
 use App\Models\House;
 use App\Models\Model;
 use App\Models\Payment;
 use App\Models\Fundraising;
 use Illuminate\Http\Request;
+use App\Enums\PermissionsEnum;
 use App\Http\Handlers\Payments\Store;
 
 class PaymentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $query = Payment::query()->orderByDesc(Model::getPrimaryKey());
+        $filters = [];
 
-        if(! appAuth()->user()->can(PermissionsEnum::FINANCES)) {
-            $query->where(Payment::getHouseIdColumn(), appAuth()->user()->house_id);
+        $query = Payment::query()->orderByDesc(Model::getPrimaryKey());
+        if($request->all()[Payment::getFundraisingIdColumn()] ?? false) {
+            $filters[Payment::getFundraisingIdColumn()] = $request->all()[Payment::getFundraisingIdColumn()];
+            $query->where(Payment::getFundraisingIdColumn(), $filters[Payment::getFundraisingIdColumn()]);
         }
 
-        return view('payments.index', ['items' => $query->paginate(25)]);
+        return view('payments.index', [
+            'items' => $query->paginate(25),
+            'fundraisings' => Fundraising::active(),
+            'filters' => $filters
+        ]);
+    }
+    public function my(Request $request)
+    {
+        $query = Payment::query()
+            ->where(Payment::getHouseIdColumn(), appAuth()->user()->house_id)
+            ->orderByDesc(Model::getPrimaryKey());
+
+        return view('payments.my', [
+            'items' => $query->paginate(25)
+        ]);
     }
     public function create()
     {

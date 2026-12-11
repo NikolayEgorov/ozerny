@@ -60,29 +60,27 @@
                 </li>
             </ul>
 
-            @if(appAuth()->user()->can(\App\Enums\PermissionsEnum::FINANCES))
-                <div class="sidebar-menu-title">@lang('Фінанси')</div>
-                <ul class="sidebar-menu-list">
-                    <li class="sidebar-menu-item">
-                        <a href="{{ route('fundraising.index') }}" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Фінансові збори')">
-                            <i class="bi bi-piggy-bank"></i>
-                            <span>@lang('Фінансові збори')</span>
-                        </a>
-                    </li>
-                    <li class="sidebar-menu-item">
-                        <a href="{{ route('payments.index') }}" class="sidebar-menu-link" id="menu-payments" title="@lang('Фінансові збори')">
-                            <i class="bi bi-cash-coin"></i>
-                            <span>@lang('Платежі')</span>
-                        </a>
-                    </li>
-                    <li class="sidebar-menu-item">
-                        <a href="{{ route('claims.index') }}" class="sidebar-menu-link" id="menu-claims" title="@lang('Видатки')">
-                            <i class="bi bi-cash-coin"></i>
-                            <span>@lang('Видатки')</span>
-                        </a>
-                    </li>
-                </ul>
-            @endif
+            <div class="sidebar-menu-title">@lang('Фінанси')</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('payments.index') }}" class="sidebar-menu-link" id="menu-payments" title="@lang('Фінансові збори')">
+                        <i class="bi bi-cash-coin"></i>
+                        <span>@lang('Платежі')</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('fundraising.index') }}" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Фінансові збори')">
+                        <i class="bi bi-piggy-bank"></i>
+                        <span>@lang('Фінансові збори')</span>
+                    </a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="{{ route('claims.index') }}" class="sidebar-menu-link" id="menu-claims" title="@lang('Видатки')">
+                        <i class="bi bi-cash-coin"></i>
+                        <span>@lang('Видатки')</span>
+                    </a>
+                </li>
+            </ul>
 
             <div class="sidebar-menu-title">@lang('Інженірінг')</div>
             <ul class="sidebar-menu-list">

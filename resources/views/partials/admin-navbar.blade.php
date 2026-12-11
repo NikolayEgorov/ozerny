@@ -107,8 +107,7 @@
             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-profile" aria-labelledby="profile-dropdown">
                 <li class="dropdown-header">Welcome !</li>
                 <li><a class="dropdown-item" href="{{ route('users.profile', ['id' => auth()->user()->id]) }}"><i class="bi bi-person"></i> @lang('Мій профіль')</a></li>
-{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i> Settings</a></li>--}}
-{{--                <li><a class="dropdown-item" href="#"><i class="bi bi-lock"></i> Lock Screen</a></li>--}}
+                <li><a class="dropdown-item" href="{{ route('payments.my') }}"><i class="bi bi-cash-coin"></i> @lang('Платежі')</a></li>
                 <li>
                     <hr class="dropdown-divider">
                 </li>
