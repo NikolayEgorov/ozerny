@@ -48,24 +48,24 @@
         <div class="table-responsive">
             <table class="table-custom">
                 <thead>
-                <tr>
-                    <th>#</th>
-                    <th>@lang('Збір')</th>
-                    <th>@lang('Будинок')</th>
-                    <th>@lang('Сума')</th>
-                    <th>@lang('Дата платежу')</th>
+                    <tr>
+                        <th>#</th>
+                        <th>@lang('Збір')</th>
+                        <th>@lang('Будинок')</th>
+                        <th>@lang('Сума')</th>
+                        <th>@lang('Дата платежу')</th>
 {{--                    <th class="text-center">@lang('Дія')</th>--}}
-                </tr>
+                    </tr>
                 </thead>
 
                 <tbody>
-                @foreach($items as $item)
-                    <tr>
-                        <td class="table-order-id">{{ $item->id }}</td>
-                        <td class="table-product-name">{{ $item->fundraising->title }}</td>
-                        <td class="table-product-name">{{ $item->house->number }}</td>
-                        <td>{{ $item->sum }}</td>
-                        <td>{{ $item->date->toDateString() }}</td>
+                    @foreach($items as $item)
+                        <tr>
+                            <td class="table-order-id">{{ $item->id }}</td>
+                            <td class="table-product-name">{{ $item->fundraising->title }}</td>
+                            <td class="table-product-name">{{ $item->house->number }}</td>
+                            <td>{{ $item->sum }}</td>
+                            <td>{{ $item->date->toDateString() }}</td>
 {{--                        <td>--}}
 {{--                            <div class="d-flex justify-content-center gap-1">--}}
 {{--                                <a href="#" class="table-btn-action" title="View details"><i class="bi bi-eye"></i></a>--}}
@@ -73,9 +73,11 @@
 {{--                                <a href="#" class="table-btn-action delete" title="Delete row"><i class="bi bi-trash"></i></a>--}}
 {{--                            </div>--}}
 {{--                        </td>--}}
-                    </tr>
-                @endforeach
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>
+
+        {!! $items->links('partials.pagination') !!}
 @endsection

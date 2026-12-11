@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PermissionsEnum;
 use App\Models\House;
 use App\Models\Model;
 use App\Models\Payment;
@@ -13,7 +14,13 @@ class PaymentController extends Controller
 {
     public function index()
     {
-        return view('payments.index', ['items' => Payment::query()->orderByDesc(Model::getPrimaryKey())->paginate(25)]);
+        $query = Payment::query()->orderByDesc(Model::getPrimaryKey());
+
+        if(! appAuth()->user()->can(PermissionsEnum::FINANCES)) {
+            $query->where(Payment::getHouseIdColumn(), appAuth()->user()->house_id);
+        }
+
+        return view('payments.index', ['items' => $query->paginate(25)]);
     }
     public function create()
     {

@@ -21,4 +21,6 @@
             @endforeach
         </tbody>
     </table>
+
+    {!! $items->links('partials.pagination') !!}
 @endsection

@@ -68,14 +68,14 @@
 {{--                                </div>--}}
                             </div>
                             <div class="stat-value">{{ number_format($fundraisings_sum, 0, '.', ' ') }}</div>
-                            <div class="trend-badge trend-up">
-                                <i class="bi bi-arrow-up-right"></i>
-                                <span>+35% from last month</span>
-                            </div>
+{{--                            <div class="trend-badge trend-up">--}}
+{{--                                <i class="bi bi-arrow-up-right"></i>--}}
+{{--                                <span>+35% from last month</span>--}}
+{{--                            </div>--}}
                         </div>
-                        <div class="sparkline-container sparkline-card-footer">
-                            <div id="income-sparkline"></div>
-                        </div>
+{{--                        <div class="sparkline-container sparkline-card-footer">--}}
+{{--                            <div id="income-sparkline"></div>--}}
+{{--                        </div>--}}
                     </div>
                 </div>
 
@@ -102,14 +102,14 @@
 {{--                                </div>--}}
                             </div>
                             <div class="stat-value">{{ number_format($claims_sum, 0, '.', ' ') }}</div>
-                            <div class="trend-badge trend-down">
-                                <i class="bi bi-arrow-down-left"></i>
-                                <span>-24% from last month</span>
-                            </div>
+{{--                            <div class="trend-badge trend-down">--}}
+{{--                                <i class="bi bi-arrow-down-left"></i>--}}
+{{--                                <span>-24% from last month</span>--}}
+{{--                            </div>--}}
                         </div>
-                        <div class="sparkline-container sparkline-card-footer">
-                            <div id="return-sparkline"></div>
-                        </div>
+{{--                        <div class="sparkline-container sparkline-card-footer">--}}
+{{--                            <div id="return-sparkline"></div>--}}
+{{--                        </div>--}}
                     </div>
                 </div>
 
@@ -136,14 +136,14 @@
 {{--                                </div>--}}
                             </div>
                             <div class="stat-value">{{ number_format($balance, 0, '.', ' ') }}</div>
-                            <div class="trend-badge trend-down">
-                                <i class="bi bi-arrow-down-left"></i>
-                                <span>-24% from last month</span>
-                            </div>
+{{--                            <div class="trend-badge trend-down">--}}
+{{--                                <i class="bi bi-arrow-down-left"></i>--}}
+{{--                                <span>-24% from last month</span>--}}
+{{--                            </div>--}}
                         </div>
-                        <div class="sparkline-container sparkline-card-footer">
-                            <div id="return-sparkline"></div>
-                        </div>
+{{--                        <div class="sparkline-container sparkline-card-footer">--}}
+{{--                            <div id="return-sparkline"></div>--}}
+{{--                        </div>--}}
                     </div>
                 </div>
             </div>

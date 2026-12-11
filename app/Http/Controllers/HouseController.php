@@ -8,7 +8,7 @@ class HouseController extends Controller
 {
     public function index()
     {
-        return view('houses.index', ['items' => House::all()]);
+        return view('houses.index', ['items' => House::query()->paginate(12)]);
     }
     public function hosts($id)
     {
