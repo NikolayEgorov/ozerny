@@ -3,21 +3,18 @@
 namespace App\Http\Handlers\Users;
 
 use App\Models\User;
-use App\Http\Handlers\Base;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
-class Update extends Base
+class Update extends Store
 {
-    private User $user;
-
     public function __construct(Request $request)
     {
-        $this->user = User::getById($request->post('user_id'));
         parent::__construct($request);
+        $this->user = User::getById($request->post('user_id'));
     }
 
-    private function passwordUpdate(): self
+    protected function passwordUpdate(): self
     {
         $password = $this->getRequest()->post(User::getPasswordColumn());
         $repeat = $this->getRequest()->post('password_repeat');
@@ -27,10 +24,5 @@ class Update extends Base
         }
 
         return $this;
-    }
-    protected function process(): void
-    {
-        $this->user->phone = $this->getRequest()->post(User::getPhoneColumn());
-        $this->passwordUpdate()->getResponse()->setStatus($this->user->save());
     }
 }

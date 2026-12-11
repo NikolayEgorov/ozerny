@@ -1,6 +1,23 @@
 @extends('layouts.admin')
 
 @section('content')
+    <div class="page-header">
+        @if(appAuth()->user()->can())
+            <div>
+                <a href="{{ route('users.create') }}" class="btn-custom btn-custom-secondary" type="button">
+                    <i class="bi bi-plus-square"></i> @lang('Додати')
+                </a>
+            </div>
+        @endif
+
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-decoration-none text-muted-green">@lang('Домашня')</a></li>
+                <li class="breadcrumb-item active text-main" aria-current="page">@lang('Мешканці')</li>
+            </ol>
+        </nav>
+    </div>
+
     <table class="table">
         <thead>
             <tr>

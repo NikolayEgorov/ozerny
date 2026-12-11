@@ -22,6 +22,14 @@ class UserController extends Controller
 
         return view('users.profile', ['item' => User::getById($id)]);
     }
+    public function create(Request $request)
+    {
+        if(! appAuth()->user()->can()) {
+            abort(403, __('Ви маєте доступ для редагування лише свого профілю'));
+        }
+
+        return view('users.create', ['item' => new User]);
+    }
     public function update(Request $request)
     {
         $this->setResponse((new Update($request))->getResponse());

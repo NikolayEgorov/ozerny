@@ -27,6 +27,8 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
     Route::prefix('users')->name('users.')->group(function () {
         Route::get('index', [UserController::class, 'index'])->name('index');
+        Route::get('create', [UserController::class, 'create'])->name('create');
+        Route::post('store', [UserController::class, 'store'])->name('store');
         Route::get('profile/{id}', [UserController::class, 'profile'])->name('profile');
         Route::post('update', [UserController::class, 'update'])->name('update');
     });

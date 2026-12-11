@@ -19,6 +19,33 @@
             <div class="row">
                 <div class="col-lg-4">
                     <div class="mb-3">
+                        <label for="{{ \App\Models\User::getSurnameColumn() }}" class="form-label">@lang('Прізвище')</label>
+                        <input type="email" class="form-control form-control-lg" id="{{ \App\Models\User::getSurnameColumn() }}" value="{{ $item->surname }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="mb-3">
+                        <label for="{{ \App\Models\User::getNameColumn() }}" class="form-label">@lang("Ім'я")</label>
+                        <input type="email" class="form-control form-control-lg" id="{{ \App\Models\User::getNameColumn() }}" value="{{ $item->name }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="mb-3">
+                        <label for="{{ \App\Models\User::getMiddleNameColumn() }}" class="form-label">@lang('По-батькові')</label>
+                        <input type="email" class="form-control form-control-lg" id="{{ \App\Models\User::getMiddleNameColumn() }}" value="{{ $item->middle_name }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="mb-3">
                         <label for="{{ \App\Models\User::getPhoneColumn() }}" class="form-label">@lang('Телефон')</label>
                         <input type="text" class="form-control form-control-lg" id="{{ \App\Models\User::getPhoneColumn() }}" name="{{ \App\Models\User::getPhoneColumn() }}" value="{{ $item->phone }}">
                     </div>
