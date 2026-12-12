@@ -81,8 +81,10 @@ Route::middleware('auth')->prefix('/')->group(function () {
             });
 
             Route::get('generator', [GeneratorController::class, 'generator'])->name('generator');
+            Route::get('generator-edit/{id}', [GeneratorController::class, 'edit'])->name('edit');
             Route::get('generator-create', [GeneratorController::class, 'create'])->name('generator-add');
             Route::post('generator-store', [GeneratorController::class, 'store'])->name('generator-store');
+            Route::post('generator-update', [GeneratorController::class, 'update'])->name('generator-update');
         });
     });
 

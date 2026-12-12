@@ -17,7 +17,7 @@ return new class extends Migration
         $table->unsignedBigInteger($this->getModel()::getHouseIdColumn());
         $table->text($this->getModel()::getDescriptionColumn())->nullable();
         $table->dateTime($this->getModel()::getStartColumn());
-        $table->dateTime($this->getModel()::getEndColumn());
+        $table->dateTime($this->getModel()::getEndColumn())->nullable();
         $table->unsignedSmallInteger($this->getModel()::getWorkingTimeColumn());
     }
 };

@@ -6,6 +6,17 @@
 
         <div class="container-fluid mt-3">
             <div class="row">
+                <div class="mb-3">
+                    <label for="{{ \App\Models\Generator::getHouseIdColumn() }}" class="form-label-custom">@lang('Будинок')</label>
+                    <select class="form-select-custom" id="{{ \App\Models\Generator::getHouseIdColumn() }}" name="{{ \App\Models\Generator::getHouseIdColumn() }}">
+                        @foreach($houses as $house)
+                            <option value="{{ $house->id }}">{{ $house->number }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
                 <div class="col-lg-4">
                     <div class="mb-3">
                         <label for="{{ \App\Models\Generator::getStartColumn() }}" class="form-label-custom">@lang('Початок роботи')</label>
@@ -16,7 +27,7 @@
                 <div class="col-lg-4">
                     <div class="mb-3">
                         <label for="{{ \App\Models\Generator::getEndColumn() }}" class="form-label-custom">@lang('Закінчення роботи')</label>
-                        <input type="datetime-local" class="form-control-custom" id="{{ \App\Models\Generator::getEndColumn() }}" name="{{ \App\Models\Generator::getEndColumn() }}" value="{{ lNow()->addMinutes(30)->toDateTimeString() }}">
+                        <input type="datetime-local" class="form-control-custom" id="{{ \App\Models\Generator::getEndColumn() }}" name="{{ \App\Models\Generator::getEndColumn() }}">
                     </div>
                 </div>
             </div>

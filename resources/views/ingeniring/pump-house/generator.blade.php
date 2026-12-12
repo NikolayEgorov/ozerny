@@ -35,20 +35,16 @@
                     <th scope="row">{{ $item->id }}</th>
                     <td>{{ $item->house->number }}</td>
                     <td>{{ $item->start->toDateTimeString() }}</td>
-                    <td>{{ $item->end->toDateTimeString() }}</td>
+                    <td>{{ $item->end ? $item->end->toDateTimeString() : '' }}</td>
                     <td>{{ $item->description }}</td>
                     <td>{{ $item->working_time }}</td>
-{{--                <td style="text-align: center">--}}
-{{--                    <a href="{{ route('users.profile', ['id' => $item->id]) }}" class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Профіль')">--}}
-{{--                        <i class="bi bi-person-fill-gear"></i>--}}
-{{--                    </a>--}}
-
-{{--                    @if(appAuth()->user()->can())--}}
-{{--                        <a class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Зміна ролі')">--}}
-{{--                            <i class="bi bi-shield-fill-check"></i>--}}
-{{--                        </a>--}}
-{{--                    @endif--}}
-{{--                </td>--}}
+                <td style="text-align: center">
+                    @if(appAuth()->user()->can() || appAuth()->user()->house_id === $item->house_id)
+                        <a href="{{ route('ingeniring.pump-house.edit', ['id' => $item->id]) }}" class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Редагувати')">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                    @endif
+                </td>
                 </tr>
             @endforeach
         </tbody>
