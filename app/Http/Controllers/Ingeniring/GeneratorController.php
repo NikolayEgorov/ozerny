@@ -32,7 +32,7 @@ class GeneratorController extends Controller
 
         if($request->input(Generator::getEndColumn())) {
             $item->end = $request->input(Generator::getEndColumn());
-            $item->working_time = $item->end->diffInMinutes($item->start);
+            $item->working_time = $item->start->diffInMinutes($item->end);
         }
 
         $item->save();
@@ -48,7 +48,7 @@ class GeneratorController extends Controller
         $item->end = $end;
         $item->start = $request->input(Generator::getStartColumn());
 
-        $item->working_time = $item->end->diffInMinutes($item->start);
+        $item->working_time = round($item->start->diffInMinutes($item->end));
         $item->description = $request->input(Generator::getDescriptionColumn());
 
         $item->save();
