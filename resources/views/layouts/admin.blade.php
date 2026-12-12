@@ -2,6 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- SEO Optimization -->
@@ -46,6 +47,10 @@
             <script src="{{ asset('assets/admin/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
             <script src="{{ asset('assets/admin/libs/apexcharts/apexcharts.min.js') }}"></script>
             <script src="{{ asset('assets/admin/libs/flatpickr/flatpickr.min.js') }}"></script>
+
+            <script src="{{ asset('assets/js/elements.js') }}"></script>
+            <script src="{{ asset('assets/js/Preloader.js') }}"></script>
+            <script src="{{ asset('assets/js/HttpRequest.js') }}"></script>
         @show
 
         @yield('page-scripts')

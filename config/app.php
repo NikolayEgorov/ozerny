@@ -109,6 +109,10 @@ return [
         ),
     ],
 
+    'ingeniring-data' => [
+        'token' => env('INGENIRING_DATA_TOKEN')
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Maintenance Mode Driver

@@ -4,22 +4,29 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\HouseController;
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\ClaimController;
+use App\Http\Controllers\HouseController;
 use App\Http\Controllers\IndexController;
-use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\ClaimController;
 use App\Http\Controllers\PaymentController;
-use App\Http\Controllers\GeneratorController;
+use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\FundraisingController;
+use App\Http\Controllers\Ingeniring\DataController;
+use App\Http\Controllers\Ingeniring\WebDataController;
+use App\Http\Controllers\Ingeniring\GeneratorController;
 
 Auth::routes();
 
 Route::prefix('/')->group(function () {
     Route::get('/', [IndexController::class, 'index'])->name('index');
+    Route::get('test', [IndexController::class, 'test'])->name('test');
     Route::get('contact', [IndexController::class, 'index'])->name('contact');
     Route::get('gallery', [IndexController::class, 'index'])->name('gallery');
     Route::get('information', [IndexController::class, 'information'])->name('information');
+});
+
+Route::prefix('ingeniring/data/{token}')->name('data.')->group(function () {
+    Route::get('send', [DataController::class, 'data'])->name('send');
 });
 
 Route::middleware('auth')->prefix('/')->group(function () {
@@ -68,7 +75,12 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
     Route::prefix('ingeniring')->name('ingeniring.')->group(function () {
         Route::prefix('pump-house')->name('pump-house.')->group(function () {
-            Route::get('/', [GeneratorController::class, 'index'])->name('index');
+            Route::prefix('data')->name('data.')->group(function () {
+                Route::get('/', [WebDataController::class, 'index'])->name('index');
+                Route::post('get', [WebDataController::class, 'getData'])->name('get-data');
+            });
+
+            Route::get('generator', [GeneratorController::class, 'generator'])->name('generator');
             Route::get('generator-create', [GeneratorController::class, 'create'])->name('generator-add');
             Route::post('generator-store', [GeneratorController::class, 'store'])->name('generator-store');
         });
