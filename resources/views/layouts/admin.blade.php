@@ -24,6 +24,7 @@
             <!-- Main Design System & Custom Stylesheet -->
             <link rel="stylesheet" href="{{ asset('assets/admin/css/main.css') }}">
         @show
+        @yield('page-styles')
     </head>
 
     <body>

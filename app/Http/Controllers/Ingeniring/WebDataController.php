@@ -14,10 +14,7 @@ class WebDataController extends Controller
     }
     public function getData(): JsonResponse
     {
-        $params = DB::table('data')
-            ->where('hour', '>', now()->hour - 1)
-            ->where('hour', '<', now()->hour + 1)
-            ->get();
+        $params = DB::table('data')->where('hour', now()->hour)->get();
 
         $temperatures = []; $humidity = [];
         foreach ($params as $param) {
@@ -26,10 +23,16 @@ class WebDataController extends Controller
             $humidity[] = floatval($_params->param2);
         }
 
-        $temperature = round(array_sum($temperatures) / count($temperatures), 2);
-        $humidity = round(array_sum($humidity) / count($humidity), 2);
+        if(count($temperatures)) {
+            $temperature = round(array_sum($temperatures) / count($temperatures), 2);
+            $this->getResponse()->addData('temperature', $temperature)->setOk();
+        }
 
-        $this->getResponse()->addData('temperature', $temperature)->addData('humidity', $humidity)->setOk();
+        if(count($humidity)) {
+            $humidity = round(array_sum($humidity) / count($humidity), 2);
+            $this->getResponse()->addData('humidity', $humidity)->setOk();
+        }
+
         return $this->response();
     }
 }

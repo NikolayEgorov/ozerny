@@ -1,8 +1,23 @@
 @extends('layouts.admin')
 
 @section('content')
-    <h1>@lang('Температура в приміщенні'): <span id="temperature"></span>°C</h1>
-    <h1>@lang('Вологість в приміщенні'): <span id="humidity"></span>%</h1>
+    <div class="container-fluid">
+        <div class="col-lg-4">
+            <div class="alert-custom alert-custom-danger temperature">
+                <div class="alert-custom-content">
+                    <strong>@lang('Температура в приміщенні'):</strong> <temperature></temperature>°C
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="alert-custom alert-custom-success humidity">
+                <div class="alert-custom-content">
+                    <strong>@lang('Вологість в приміщенні'):</strong> <humidity></humidity>%
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('page-scripts')
@@ -10,8 +25,17 @@
         function dataUpdate() {
             http('{{ route('ingeniring.pump-house.data.get-data') }}').then(r => {
                 if(r.status) {
-                    getElById('temperature').innerText = r.data.temperature;
-                    getElById('humidity').innerText = r.data.humidity;
+                    let color = 'alert-custom-info';
+                    let alert = getElByClss('temperature');
+                    alert.className = 'alert-custom temperature';
+
+                    let temperature = parseFloat(r.data.temperature)
+                    getElByQs('temperature').innerText = temperature;
+                    if(temperature > 5 && temperature < 30) color = 'alert-custom-warning';
+                    if(temperature > 30) color = 'alert-custom-danger';
+                    alert.classList.add(color);
+
+                    getElByQs('humidity').innerText = r.data.humidity;
                 }
             });
         }
