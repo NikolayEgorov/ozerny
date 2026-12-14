@@ -1,6 +1,6 @@
 @if($paginator->hasPages())
     <div class="table-footer-control">
-        <span class="table-pagination-info">Showing 1 to {{ $paginator->perPage() }} of {{ $paginator->total() }} entries</span>
+        <span class="table-pagination-info">@lang('З') {{ (($paginator->currentPage() - 1) * $paginator->perPage()) + 1 }} @lang('до') {{ $paginator->currentPage() * $paginator->perPage() }} @lang('із') {{ $paginator->total() }} @lang('записів')</span>
         <nav aria-label="Page navigation">
             <ul class="pagination mb-0 gap-1">
                 <li class="page-item{{ $paginator->onFirstPage() ? ' disabled' : '' }}">

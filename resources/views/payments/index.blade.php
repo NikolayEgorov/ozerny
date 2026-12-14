@@ -24,12 +24,6 @@
     <div class="table-card-custom">
         <!-- Header Controls -->
         <div class="table-header-control">
-            <!-- Search bar -->
-            <div class="table-search-box">
-                <i class="bi bi-search table-search-icon"></i>
-                <input type="text" class="table-search-input" placeholder="Search orders or products...">
-            </div>
-
             <!-- Action buttons / Filter options -->
             <div class="table-filter-group">
                 <div class="dropdown">
@@ -45,9 +39,6 @@
                         @endforeach
                     </ul>
                 </div>
-{{--                <button class="btn-table-action" type="button">--}}
-{{--                    <i class="bi bi-file-earmark-arrow-down"></i> Export--}}
-{{--                </button>--}}
             </div>
         </div>
 
