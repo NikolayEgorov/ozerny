@@ -10,8 +10,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $sum
  * @property int $fundraising_id
  * @property int $house_id
+ * @property int $manager_id
  * @property CarbonInterface $date
  * @property CarbonInterface $deleted_at
+ *
+ * @property House $house
+ * @property User $manager
+ * @property Fundraising $fundraising
  */
 class Payment extends Model
 {
@@ -37,12 +42,20 @@ class Payment extends Model
     {
         return 'date';
     }
+    public static function getManagerIdColumn(): string
+    {
+        return 'manager_id';
+    }
     public static function getDeletedAtColumn(): string
     {
         return 'deleted_at';
     }
-    /*****************************************************/
+    public static function getDeleteManagerIdColumn(): string
+    {
+        return 'delete_manager_id';
+    }
 
+    /****************************** Mutators *********************/
     public function house(): BelongsTo
     {
         return $this->belongsTo(House::class);
@@ -51,6 +64,12 @@ class Payment extends Model
     {
         return $this->belongsTo(Fundraising::class);
     }
+    public function manager(): BelongsTo
+    {
+        return $this->belongsTo(User::class, self::getManagerIdColumn());
+    }
+    /************************************************************/
+
     protected function castss(): array
     {
         return [ self::getDateColumn() => 'datetime', self::getDeletedAtColumn() => 'datetime' ];
@@ -71,6 +90,7 @@ class Payment extends Model
         $self->date = now();
         $self->house_id = $house_id;
         $self->fundraising_id = $fundraising_id;
+        $self->manager_id = appAuth()->user()->id;
 
         $status = $self->save();
         if(! $status) return null;
@@ -83,6 +103,7 @@ class Payment extends Model
     public function selfRemove(): bool
     {
         $this->deleted_at = now();
+        $this->delete_manager_id = appAuth()->user()->id;
         $status = $this->save();
 
         if(! $status) return false;

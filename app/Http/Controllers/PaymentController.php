@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\PermissionsEnum;
-use App\Http\Handlers\Payments\Delete;
 use App\Models\House;
 use App\Models\Model;
 use App\Models\Payment;
 use App\Models\Fundraising;
 use Illuminate\Http\Request;
+use App\Enums\PermissionsEnum;
 use App\Http\Handlers\Payments\Store;
+use App\Http\Handlers\Payments\Delete;
 
 class PaymentController extends Controller
 {

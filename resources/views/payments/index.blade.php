@@ -61,6 +61,7 @@
                         <th>@lang('Будинок')</th>
                         <th>@lang('Сума')</th>
                         <th>@lang('Дата платежу')</th>
+                        <th>@lang('Відповідальний')</th>
                     <th class="text-center">@lang('Дії')</th>
                     </tr>
                 </thead>
@@ -73,11 +74,12 @@
                             <td class="table-product-name">{{ $item->house->number }}</td>
                             <td>{{ $item->sum }}</td>
                             <td>{{ $item->date->toDateString() }}</td>
+                            <td>{{ $item->manager->full_name }}</td>
                         <td>
                             <div class="d-flex justify-content-center gap-1">
 {{--                                <a href="#" class="table-btn-action" title="View details"><i class="bi bi-eye"></i></a>--}}
 {{--                                <a href="#" class="table-btn-action" title="Edit row"><i class="bi bi-pencil"></i></a>--}}
-                                @if(appAuth()->user()->can(PermissionsEnum::FINANCES))
+                                @if(appAuth()->user()->can(\App\Enums\PermissionsEnum::FINANCES))
                                     <form action="{{ route('payments.delete') }}" method="post">
                                         @csrf
                                         <input type="hidden" name="payment_id" value="{{ $item->id }}">
