@@ -11,6 +11,12 @@
                 <li class="breadcrumb-item active text-main" aria-current="page">@lang('Платежі')</li>
             </ol>
         </nav>
+
+        <div>
+            <a href="{{ route('payments.create') }}" class="btn-custom btn-custom-secondary" type="button">
+                <i class="bi bi-plus-square"></i> @lang('Додати платіж')
+            </a>
+        </div>
     </div>
     <!-- END: Page Header Banner -->
 
