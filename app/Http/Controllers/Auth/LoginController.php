@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Exceptions\Auth\UserNotFound;
 use App\Exceptions\Auth\UserNotVerified;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
@@ -42,8 +43,10 @@ class LoginController extends Controller
     }
     protected function attemptLogin(Request $request)
     {
-        $username = $request->post($this->username());
-        if(! User::isActive($username)) throw new UserNotVerified;
+        $user = User::query()->where($this->username(), $request->post($this->username()))->first();
+        if(! $user) throw new UserNotFound;
+
+        if(! $user->isActive()) throw new UserNotVerified;
 
         return $this->guard()->attempt(
             $this->credentials($request), $request->boolean('remember')

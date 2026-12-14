@@ -111,10 +111,9 @@ class User extends Authenticatable
     {
         return self::query()->where(self::getIsVerifyColumn(), true)->get();
     }
-    public static function isActive(string $login): bool
+    public function isActive(): bool
     {
-        return self::query()->where(self::getUsernameColumn(), $login)
-            ->where(self::getIsVerifyColumn(), 1)->exists();
+        return boolval($this->is_verify);
     }
     public function house(): BelongsTo
     {
