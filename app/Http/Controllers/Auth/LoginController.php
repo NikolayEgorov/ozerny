@@ -43,9 +43,9 @@ class LoginController extends Controller
     }
     protected function attemptLogin(Request $request)
     {
-        $login = $this->username();
+        $login = $request->post($this->username());
 
-        $user = User::query()->where($login, $request->post($this->username()))->first();
+        $user = User::query()->where($this->username(), $login)->first();
         if(! $user) throw new UserNotFound($login);
 
         if(! $user->isActive()) throw new UserNotVerified;
