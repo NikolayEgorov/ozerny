@@ -39,6 +39,16 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function __construct(array $attributes = [])
+    {
+        $this->table = self::getTableName();
+        parent::__construct($attributes);
+    }
+
+    public static function getTableName(): string
+    {
+        return 'users';
+    }
     /**
      * Get the attributes that should be cast.
      *

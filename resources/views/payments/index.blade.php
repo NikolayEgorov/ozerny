@@ -62,6 +62,8 @@
                         <th>@lang('Сума')</th>
                         <th>@lang('Дата платежу')</th>
                         <th>@lang('Відповідальний')</th>
+                        <th>@lang('Дата видалення')</th>
+                        <th>@lang('Відповідальний')</th>
                     <th class="text-center">@lang('Дії')</th>
                     </tr>
                 </thead>
@@ -75,6 +77,8 @@
                             <td>{{ $item->sum }}</td>
                             <td>{{ $item->date->toDateString() }}</td>
                             <td>{{ $item->manager->full_name }}</td>
+                            <td>{{ $item->deleted_at ? $item->deleted_at->toDateString() : '' }}</td>
+                            <td>{{ $item->deleteManager ? $item->deleteManager->full_name : '' }}</td>
                         <td>
                             <div class="d-flex justify-content-center gap-1">
 {{--                                <a href="#" class="table-btn-action" title="View details"><i class="bi bi-eye"></i></a>--}}

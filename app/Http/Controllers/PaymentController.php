@@ -17,7 +17,10 @@ class PaymentController extends Controller
     {
         $filters = [];
 
-        $query = Payment::query()->orderByDesc(Model::getPrimaryKey());
+        $query = Payment::query();
+        if(! appAuth()->user()->can()) $query->active();
+
+        $query->orderByDesc(Model::getPrimaryKey());
         if($request->all()[Payment::getFundraisingIdColumn()] ?? false) {
             $filters[Payment::getFundraisingIdColumn()] = $request->all()[Payment::getFundraisingIdColumn()];
             $query->where(Payment::getFundraisingIdColumn(), $filters[Payment::getFundraisingIdColumn()]);

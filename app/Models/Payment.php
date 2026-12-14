@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Carbon\CarbonInterface;
-use Illuminate\Database\Eloquent\Builder;
+use App\Queries\Payment as Query;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -11,11 +11,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $fundraising_id
  * @property int $house_id
  * @property int $manager_id
+ * @property int $delete_manager_id
  * @property CarbonInterface $date
  * @property CarbonInterface $deleted_at
  *
  * @property House $house
  * @property User $manager
+ * @property User $deleteManager
  * @property Fundraising $fundraising
  */
 class Payment extends Model
@@ -68,15 +70,24 @@ class Payment extends Model
     {
         return $this->belongsTo(User::class, self::getManagerIdColumn());
     }
+    public function deleteManager(): BelongsTo
+    {
+        return $this->belongsTo(User::class, self::getDeleteManagerIdColumn());
+    }
     /************************************************************/
 
     protected function castss(): array
     {
         return [ self::getDateColumn() => 'datetime', self::getDeletedAtColumn() => 'datetime' ];
     }
-    public static function query(): Builder
+    public function newEloquentBuilder($query): Query
     {
-        return parent::query()->whereNull('deleted_at');
+        return new Query($query);
+    }
+    public static function query(): Query
+    {
+        /** @var Query */
+        return parent::query();
     }
     public static function getById($id): self
     {
