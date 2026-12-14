@@ -77,11 +77,13 @@
                             <div class="d-flex justify-content-center gap-1">
 {{--                                <a href="#" class="table-btn-action" title="View details"><i class="bi bi-eye"></i></a>--}}
 {{--                                <a href="#" class="table-btn-action" title="Edit row"><i class="bi bi-pencil"></i></a>--}}
-                                <form action="{{ route('payments.delete') }}" method="post">
-                                    @csrf
-                                    <input type="hidden" name="payment_id" value="{{ $item->id }}">
-                                    <a href="javascript:void(0)" onclick="this.closest('form').submit()" class="table-btn-danger" title="@lang('Видалити')"><i class="bi bi-trash"></i></a>
-                                </form>
+                                @if(appAuth()->user()->can(PermissionsEnum::FINANCES))
+                                    <form action="{{ route('payments.delete') }}" method="post">
+                                        @csrf
+                                        <input type="hidden" name="payment_id" value="{{ $item->id }}">
+                                        <a href="javascript:void(0)" onclick="this.closest('form').submit()" class="table-btn-danger" title="@lang('Видалити')"><i class="bi bi-trash"></i></a>
+                                    </form>
+                                @endif
                             </div>
                         </td>
                         </tr>
