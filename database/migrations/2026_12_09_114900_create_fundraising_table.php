@@ -14,6 +14,7 @@ return new class extends Migration
         $table->text('description')->nullable();
         $table->integer('sum');
         $table->integer('current_sum')->default(0);
-        $table->unsignedTinyInteger(Model::getStatusColumn())->default(0);
+        $table->unsignedTinyInteger(Model::getStatusColumn())->default(false);
+        $table->unsignedTinyInteger(Model::getIsMonthlyColumn())->default(false);
     }
 };
