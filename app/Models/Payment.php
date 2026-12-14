@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $fundraising_id
  * @property int $house_id
  * @property CarbonInterface $date
+ * @property CarbonInterface $deleted_at
  */
 class Payment extends Model
 {
@@ -35,6 +37,10 @@ class Payment extends Model
     {
         return 'date';
     }
+    public static function getDeletedAtColumn(): string
+    {
+        return 'deleted_at';
+    }
     /*****************************************************/
 
     public function house(): BelongsTo
@@ -47,7 +53,15 @@ class Payment extends Model
     }
     protected function castss(): array
     {
-        return [ self::getDateColumn() => 'datetime'];
+        return [ self::getDateColumn() => 'datetime', self::getDeletedAtColumn() => 'datetime' ];
+    }
+    public static function query(): Builder
+    {
+        return parent::query()->whereNull('deleted_at');
+    }
+    public static function getById($id): self
+    {
+        return self::query()->find($id);
     }
     public static function add(int $sum, int $fundraising_id, int $house_id): self|null
     {
@@ -65,6 +79,18 @@ class Payment extends Model
         if(! $status) return null;
 
         return Balance::calculate($self->sum) ? $self : null;
+    }
+    public function selfRemove(): bool
+    {
+        $this->deleted_at = now();
+        $status = $this->save();
+
+        if(! $status) return false;
+
+        $status = Fundraising::getById($this->fundraising_id)->updateSum(-($this->sum));
+        if(! $status) return false;
+
+        return Balance::calculate(-($this->sum));
     }
     public static function fullSum(CarbonInterface $dateStart, CarbonInterface $dateEnd): int
     {

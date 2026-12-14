@@ -14,5 +14,6 @@ return new class extends Migration
         $table->unsignedBigInteger('house_id');
         $table->unsignedBigInteger('fundraising_id');
         $table->dateTime('date');
+        $table->dateTime('deleted_at')->nullable();
     }
 };

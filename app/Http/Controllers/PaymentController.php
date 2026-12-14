@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Handlers\Payments\Delete;
 use App\Models\House;
 use App\Models\Model;
 use App\Models\Payment;
 use App\Models\Fundraising;
 use Illuminate\Http\Request;
-use App\Enums\PermissionsEnum;
 use App\Http\Handlers\Payments\Store;
 
 class PaymentController extends Controller
@@ -48,6 +48,11 @@ class PaymentController extends Controller
     public function store(Request $request)
     {
         (new Store($request))->getResponse();
+        return response()->redirectToRoute('payments.index');
+    }
+    public function delete(Request $request)
+    {
+        (new Delete($request))->getResponse();
         return response()->redirectToRoute('payments.index');
     }
 }

@@ -16,9 +16,5 @@ class Store extends Base
         $f_id = intval($this->getRequest()->post(Payment::getFundraisingIdColumn()));
 
         $this->getResponse()->setStatus(boolval(Payment::add($sum, $f_id, $house_id)));
-        if($this->getResponse()->isFail()) return;
-
-        $this->getResponse()->setStatus(Fundraising::getById($f_id)->updateSum($sum));
-        if($this->getResponse()->isFail()) return;
     }
 }

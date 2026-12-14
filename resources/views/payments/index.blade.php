@@ -61,7 +61,7 @@
                         <th>@lang('Будинок')</th>
                         <th>@lang('Сума')</th>
                         <th>@lang('Дата платежу')</th>
-{{--                    <th class="text-center">@lang('Дія')</th>--}}
+                    <th class="text-center">@lang('Дії')</th>
                     </tr>
                 </thead>
 
@@ -73,13 +73,17 @@
                             <td class="table-product-name">{{ $item->house->number }}</td>
                             <td>{{ $item->sum }}</td>
                             <td>{{ $item->date->toDateString() }}</td>
-{{--                        <td>--}}
-{{--                            <div class="d-flex justify-content-center gap-1">--}}
+                        <td>
+                            <div class="d-flex justify-content-center gap-1">
 {{--                                <a href="#" class="table-btn-action" title="View details"><i class="bi bi-eye"></i></a>--}}
 {{--                                <a href="#" class="table-btn-action" title="Edit row"><i class="bi bi-pencil"></i></a>--}}
-{{--                                <a href="#" class="table-btn-action delete" title="Delete row"><i class="bi bi-trash"></i></a>--}}
-{{--                            </div>--}}
-{{--                        </td>--}}
+                                <form action="{{ route('payments.delete') }}" method="post">
+                                    @csrf
+                                    <input type="hidden" name="payment_id" value="{{ $item->id }}">
+                                    <a href="javascript:void(0)" onclick="this.closest('form').submit()" class="table-btn-danger" title="@lang('Видалити')"><i class="bi bi-trash"></i></a>
+                                </form>
+                            </div>
+                        </td>
                         </tr>
                     @endforeach
                 </tbody>
