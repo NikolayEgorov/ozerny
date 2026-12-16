@@ -20,7 +20,7 @@
                 <div class="col-lg-4">
                     <div class="mb-3">
                         <label for="{{ \App\Models\Generator::getStartColumn() }}" class="form-label-custom">@lang('Початок роботи')</label>
-                        <input type="datetime-local" class="form-control-custom" id="{{ \App\Models\Generator::getStartColumn() }}" name="{{ \App\Models\Generator::getStartColumn() }}" value="{{ lNow()->toDateTimeString() }}">
+                        <input type="datetime-local" class="form-control-custom" id="{{ \App\Models\Generator::getStartColumn() }}" name="{{ \App\Models\Generator::getStartColumn() }}" value="{{ lNow()->format('Y-m-d H:i') }}">
                     </div>
                 </div>
 
