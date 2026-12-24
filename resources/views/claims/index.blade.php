@@ -11,6 +11,14 @@
                 <li class="breadcrumb-item active text-main" aria-current="page">@lang('Видатки')</li>
             </ol>
         </nav>
+
+        @if(appAuth()->user()->can(\App\Enums\PermissionsEnum::FINANCES))
+            <div>
+                <a href="{{ route('claims.create') }}" class="btn-custom btn-custom-secondary" type="button">
+                    <i class="bi bi-plus-square"></i> @lang('Додати видаток')
+                </a>
+            </div>
+        @endif
     </div>
     <!-- END: Page Header Banner -->
 

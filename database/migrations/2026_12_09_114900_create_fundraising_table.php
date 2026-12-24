@@ -10,9 +10,9 @@ return new class extends Migration
 
     protected function migrationUp(Blueprint $table): void
     {
-        $table->string('title', 100);
-        $table->text('description')->nullable();
-        $table->integer('sum');
+        $table->string(Model::getTitleColumn(), 100);
+        $table->text(Model::getDescriptionColumn())->nullable();
+        $table->integer(Model::getSumColumn());
         $table->integer('current_sum')->default(0);
         $table->unsignedTinyInteger(Model::getStatusColumn())->default(false);
         $table->unsignedTinyInteger(Model::getIsMonthlyColumn())->default(false);

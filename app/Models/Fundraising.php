@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Collection;
 
 /**
+ * @property string $title
+ * @property string $description
  * @property boolean $status
  * @property int $sum
  * @property int $current_sum
@@ -18,6 +20,14 @@ class Fundraising extends Model
     }
 
     /************** Columns *******************/
+    public static function getTitleColumn(): string
+    {
+        return 'title';
+    }
+    public static function getDescriptionColumn(): string
+    {
+        return 'description';
+    }
     public static function getSumColumn(): string
     {
         return 'sum';

@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Migration;
+use App\Models\Fundraising;
 use App\Models\Claim as Model;
 use Illuminate\Database\Schema\Blueprint;
 
@@ -11,9 +12,11 @@ return new class extends Migration
     protected function migrationUp(Blueprint $table): void
     {
         $table->unsignedTinyInteger(Model::getSumColumn());
-        $table->string('title');
-        $table->text('description')->nullable();
-        $table->unsignedBigInteger('fundraising_id')->nullable();
+        $table->string(Model::getTitleColumn());
+        $table->text(Model::getDescriptionColumn())->nullable();
+        $table->unsignedBigInteger(Model::getFundraisingIdColumn())->nullable();
         $table->date(Model::getDateColumn());
+
+        $table->foreign(Model::getFundraisingIdColumn())->on(Fundraising::getTableName())->references(Fundraising::getPrimaryKey());
     }
 };

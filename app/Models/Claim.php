@@ -25,6 +25,18 @@ class Claim extends Model
     {
         return 'sum';
     }
+    public static function getTitleColumn(): string
+    {
+        return 'title';
+    }
+    public static function getDescriptionColumn(): string
+    {
+        return 'description';
+    }
+    public static function getFundraisingIdColumn(): string
+    {
+        return 'fundraising_id';
+    }
     public static function getDateColumn(): string
     {
         return 'date';
@@ -44,17 +56,19 @@ class Claim extends Model
     {
         return self::query()->whereBetween(self::UPDATED_AT, [$dateStart, $dateEnd])->sum(self::getSumColumn());
     }
-    public static function pay(int $sum, string $title, int $fundraising_id = 0): bool
+    public static function pay(int $sum, string $title, int $fundraising_id = 0, string $description = null): bool
     {
         $self = new self;
         $self->sum = $sum;
         $self->title = $title;
+        $self->description = $description;
 
         if($fundraising_id) $self->fundraising_id = $fundraising_id;
+        if(! $self->date) $self->date = now();
 
         $status = $self->save();
         if(!$status) return false;
 
-        return Balance::calculate($sum);
+        return Balance::calculate(-$sum);
     }
 }
