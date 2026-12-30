@@ -14,7 +14,7 @@
             <a href="{{ route('ingeniring.pump-house.generator.add') }}" class="btn-custom btn-custom-secondary add" type="button">
                 <i class="bi bi-plus-square"></i> @lang('Додати запис')
             </a>
-            <a href="{{ route('ingeniring.pump-house.generator.add') }}" class="btn-custom btn-custom-outline-primary" type="button">
+            <a href="{{ route('ingeniring.pump-house.generator-service.index') }}" class="btn-custom btn-custom-outline-primary" type="button">
                 <i class="bi bi-plus-square"></i> @lang('Сервіс')
             </a>
         </div>

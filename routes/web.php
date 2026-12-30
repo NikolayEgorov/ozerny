@@ -87,6 +87,7 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
             Route::prefix('generator-service')->name('generator-service.')->group(function () {
                 Route::get('/', [GeneratorServiceController::class, 'index'])->name('index');
+                Route::get('create', [GeneratorServiceController::class, 'create'])->name('create');
             });
 
             Route::prefix('data')->name('data.')->group(function () {

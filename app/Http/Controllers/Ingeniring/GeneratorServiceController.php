@@ -8,6 +8,12 @@ class GeneratorServiceController extends Controller
 {
     public function index()
     {
-        return view('ingeniring.pump-house.generator-service.index', []);
+        return view('ingeniring.pump-house.generator-service.index', [
+            'items' => []
+        ]);
+    }
+    public function create()
+    {
+        return view('ingeniring.pump-house.generator-service.create', []);
     }
 }
