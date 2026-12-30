@@ -84,22 +84,16 @@
 
             <div class="sidebar-menu-title">@lang('Інженірінг')</div>
             <ul class="sidebar-menu-list">
-                <li class="sidebar-menu-item">
-                    <a href="{{ route('ingeniring.pump-house.data.index') }}" class="sidebar-menu-link" id="menu-ingeniring-pump-house" title="@lang('Насосна')">
-                        <i class="bi bi-building-gear"></i>
-                        <span>@lang('Насосна')</span>
-                    </a>
-                </li>
+{{--                <li class="sidebar-menu-item">--}}
+{{--                    <a href="{{ route('ingeniring.pump-house.data.index') }}" class="sidebar-menu-link" id="menu-ingeniring-pump-house" title="@lang('Насосна')">--}}
+{{--                        <i class="bi bi-building-gear"></i>--}}
+{{--                        <span>@lang('Насосна')</span>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
                 <li class="sidebar-menu-item">
                     <a href="{{ route('ingeniring.pump-house.generator.index') }}" class="sidebar-menu-link" id="menu-menu-ingeniring-путукфещк" title="@lang('Генератор')">
                         <i class="bi bi-building-gear"></i>
                         <span>@lang('Генератор')</span>
-                    </a>
-                </li>
-                <li class="sidebar-menu-item">
-                    <a href="javascript:void(0)" class="sidebar-menu-link" id="menu-fundraising" title="@lang('Керування воротами')">
-                        <i class="bi bi-building-lock"></i>
-                        <span>@lang('Керування воротами')</span>
                     </a>
                 </li>
             </ul>

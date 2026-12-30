@@ -1,10 +1,21 @@
 @extends('layouts.admin')
 
+@section('page-styles')
+    <style>
+        .btn-custom.add {
+            margin-right: 15px;
+        }
+    </style>
+@stop
+
 @section('content')
     <div class="page-header">
         <div>
-            <a href="{{ route('ingeniring.pump-house.generator.add') }}" class="btn-custom btn-custom-secondary" type="button">
+            <a href="{{ route('ingeniring.pump-house.generator.add') }}" class="btn-custom btn-custom-secondary add" type="button">
                 <i class="bi bi-plus-square"></i> @lang('Додати запис')
+            </a>
+            <a href="{{ route('ingeniring.pump-house.generator.add') }}" class="btn-custom btn-custom-outline-primary" type="button">
+                <i class="bi bi-plus-square"></i> @lang('Сервіс')
             </a>
         </div>
         <nav aria-label="breadcrumb">

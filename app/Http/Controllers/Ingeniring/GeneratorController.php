@@ -9,19 +9,19 @@ use Illuminate\Http\Request;
 
 class GeneratorController extends Controller
 {
-    public function generator()
+    public function index()
     {
-        return view('ingeniring.pump-house.generator', [
+        return view('ingeniring.pump-house.generator.index', [
             'items' => Generator::query()->orderByDesc(Generator::getPrimaryKey())->paginate(25)
         ]);
     }
     public function edit($id)
     {
-        return view('ingeniring.pump-house.generator-edit', ['item' => Generator::query()->find($id)]);
+        return view('ingeniring.pump-house.generator.edit', ['item' => Generator::query()->find($id)]);
     }
     public function create()
     {
-        return view('ingeniring.pump-house.generator-create', ['houses' => House::all()]);
+        return view('ingeniring.pump-house.generator.create', ['houses' => House::all()]);
     }
     public function store(Request $request)
     {

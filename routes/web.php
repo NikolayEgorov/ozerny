@@ -14,6 +14,7 @@ use App\Http\Controllers\FundraisingController;
 use App\Http\Controllers\Ingeniring\DataController;
 use App\Http\Controllers\Ingeniring\WebDataController;
 use App\Http\Controllers\Ingeniring\GeneratorController;
+use App\Http\Controllers\Ingeniring\GeneratorServiceController;
 
 Auth::routes();
 
@@ -77,11 +78,15 @@ Route::middleware('auth')->prefix('/')->group(function () {
     Route::prefix('ingeniring')->name('ingeniring.')->group(function () {
         Route::prefix('pump-house')->name('pump-house.')->group(function () {
             Route::prefix('generator')->name('generator.')->group(function () {
-                Route::get('/', [GeneratorController::class, 'generator'])->name('index');
+                Route::get('/', [GeneratorController::class, 'index'])->name('index');
                 Route::get('edit/{id}', [GeneratorController::class, 'edit'])->name('edit');
                 Route::get('create', [GeneratorController::class, 'create'])->name('add');
                 Route::post('store', [GeneratorController::class, 'store'])->name('store');
                 Route::post('update', [GeneratorController::class, 'update'])->name('update');
+            });
+
+            Route::prefix('generator-service')->name('generator-service.')->group(function () {
+                Route::get('/', [GeneratorServiceController::class, 'index'])->name('index');
             });
 
             Route::prefix('data')->name('data.')->group(function () {
