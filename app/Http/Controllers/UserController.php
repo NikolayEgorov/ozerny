@@ -30,6 +30,10 @@ class UserController extends Controller
 
         return view('users.create', ['item' => new User]);
     }
+    public function store(Request $request)
+    {
+        return redirect()->route('users.profile', ['id' => appAuth()->user()->id]);
+    }
     public function update(Request $request)
     {
         $this->setResponse((new Update($request))->getResponse());
