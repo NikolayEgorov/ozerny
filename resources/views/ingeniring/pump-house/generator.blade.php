@@ -3,7 +3,7 @@
 @section('content')
     <div class="page-header">
         <div>
-            <a href="{{ route('ingeniring.pump-house.generator-add') }}" class="btn-custom btn-custom-secondary" type="button">
+            <a href="{{ route('ingeniring.pump-house.generator.add') }}" class="btn-custom btn-custom-secondary" type="button">
                 <i class="bi bi-plus-square"></i> @lang('Додати запис')
             </a>
         </div>
@@ -40,7 +40,7 @@
                     <td>{{ $item->working_time }}</td>
                 <td style="text-align: center">
                     @if(appAuth()->user()->can() || appAuth()->user()->house_id === $item->house_id)
-                        <a href="{{ route('ingeniring.pump-house.edit', ['id' => $item->id]) }}" class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Редагувати')">
+                        <a href="{{ route('ingeniring.pump-house.generator.edit', ['id' => $item->id]) }}" class="btn-custom btn-custom-primary btn-custom-sm" type="button" title="@lang('Редагувати')">
                             <i class="bi bi-pencil"></i>
                         </a>
                     @endif

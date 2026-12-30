@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
-    <form action="{{ route('ingeniring.pump-house.generator-store') }}" method="post">
+    <form action="{{ route('ingeniring.pump-house.generator.store') }}" method="post">
         @csrf
 
         <div class="container-fluid mt-3">

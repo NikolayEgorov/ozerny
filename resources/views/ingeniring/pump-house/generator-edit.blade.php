@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('content')
-    <form action="{{ route('ingeniring.pump-house.generator-update') }}" method="post">
+    <form action="{{ route('ingeniring.pump-house.generator.update') }}" method="post">
         @csrf
 
         <input type="hidden" name="{{ \App\Models\Generator::getPrimaryKey() }}" value="{{ $item->id }}">

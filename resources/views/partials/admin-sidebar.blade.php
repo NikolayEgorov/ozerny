@@ -91,7 +91,7 @@
                     </a>
                 </li>
                 <li class="sidebar-menu-item">
-                    <a href="{{ route('ingeniring.pump-house.generator') }}" class="sidebar-menu-link" id="menu-menu-ingeniring-путукфещк" title="@lang('Генератор')">
+                    <a href="{{ route('ingeniring.pump-house.generator.index') }}" class="sidebar-menu-link" id="menu-menu-ingeniring-путукфещк" title="@lang('Генератор')">
                         <i class="bi bi-building-gear"></i>
                         <span>@lang('Генератор')</span>
                     </a>

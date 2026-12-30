@@ -36,7 +36,7 @@ class GeneratorController extends Controller
         }
 
         $item->save();
-        return redirect()->route('ingeniring.pump-house.generator');
+        return redirect()->route('ingeniring.pump-house.generator.index');
     }
     public function update(Request $request)
     {
@@ -52,6 +52,6 @@ class GeneratorController extends Controller
         $item->description = $request->input(Generator::getDescriptionColumn());
 
         $item->save();
-        return redirect()->route('ingeniring.pump-house.generator');
+        return redirect()->route('ingeniring.pump-house.generator.index');
     }
 }

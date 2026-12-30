@@ -76,16 +76,18 @@ Route::middleware('auth')->prefix('/')->group(function () {
 
     Route::prefix('ingeniring')->name('ingeniring.')->group(function () {
         Route::prefix('pump-house')->name('pump-house.')->group(function () {
+            Route::prefix('generator')->name('generator.')->group(function () {
+                Route::get('/', [GeneratorController::class, 'generator'])->name('index');
+                Route::get('edit/{id}', [GeneratorController::class, 'edit'])->name('edit');
+                Route::get('create', [GeneratorController::class, 'create'])->name('add');
+                Route::post('store', [GeneratorController::class, 'store'])->name('store');
+                Route::post('update', [GeneratorController::class, 'update'])->name('update');
+            });
+
             Route::prefix('data')->name('data.')->group(function () {
                 Route::get('/', [WebDataController::class, 'index'])->name('index');
                 Route::post('get', [WebDataController::class, 'getData'])->name('get-data');
             });
-
-            Route::get('generator', [GeneratorController::class, 'generator'])->name('generator');
-            Route::get('generator-edit/{id}', [GeneratorController::class, 'edit'])->name('edit');
-            Route::get('generator-create', [GeneratorController::class, 'create'])->name('generator-add');
-            Route::post('generator-store', [GeneratorController::class, 'store'])->name('generator-store');
-            Route::post('generator-update', [GeneratorController::class, 'update'])->name('generator-update');
         });
     });
 
